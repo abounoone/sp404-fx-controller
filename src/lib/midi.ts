@@ -68,6 +68,9 @@ export class MidiConnection {
 	private refreshState(): void {
 		const outputs = this.listOutputs();
 		this.state = { status: outputs.length > 0 ? 'connected' : 'disconnected', error: null };
+		if (this.selectedOutputId && !outputs.some((o) => o.id === this.selectedOutputId)) {
+			this.selectedOutputId = null;
+		}
 		if (outputs.length > 0 && !this.selectedOutputId) {
 			this.selectedOutputId = outputs[0].id;
 		}

@@ -36,6 +36,10 @@ describe('buildControlChangeMessage', () => {
 		expect(buildControlChangeMessage(1, MIDI_CC.CTRL1, 999)).toEqual([0xb0, 16, 127]);
 	});
 
+	it('builds a status byte of 0xBF for channel 16', () => {
+		expect(buildControlChangeMessage(16, MIDI_CC.CTRL1, 0)).toEqual([0xbf, 16, 0]);
+	});
+
 	it('throws for channel 0', () => {
 		expect(() => buildControlChangeMessage(0, MIDI_CC.CTRL1, 0)).toThrow(RangeError);
 	});
