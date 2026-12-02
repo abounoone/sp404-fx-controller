@@ -29,13 +29,17 @@
 <div class="jam-view">
 	<div class="effect-grid">
 		{#each effects as name, index (index)}
-			<button class:selected={index === state.effectIndex} onclick={() => onselecteffect(index)}>
+			<button
+				class:selected={index === state.effectIndex}
+				aria-pressed={index === state.effectIndex}
+				onclick={() => onselecteffect(index)}
+			>
 				{name}
 			</button>
 		{/each}
 	</div>
 
-	<button class="efx-switch" class:on={state.efxOn} onclick={ontoggleefx}>
+	<button class="efx-switch" class:on={state.efxOn} aria-pressed={state.efxOn} onclick={ontoggleefx}>
 		EFX {state.efxOn ? 'ON' : 'OFF'}
 	</button>
 
