@@ -35,6 +35,30 @@
 	function onPointerUp() {
 		dragging = false;
 	}
+
+	function onKeyDown(e: KeyboardEvent) {
+		let next: number | null = null;
+		switch (e.key) {
+			case 'ArrowUp':
+			case 'ArrowRight':
+				next = Math.min(127, value + 1);
+				break;
+			case 'ArrowDown':
+			case 'ArrowLeft':
+				next = Math.max(0, value - 1);
+				break;
+			case 'Home':
+				next = 0;
+				break;
+			case 'End':
+				next = 127;
+				break;
+		}
+		if (next !== null) {
+			e.preventDefault();
+			onchange(next);
+		}
+	}
 </script>
 
 <div class="knob">
@@ -46,9 +70,12 @@
 		aria-valuemax={127}
 		aria-valuenow={value}
 		aria-label={label}
+		aria-orientation="vertical"
 		onpointerdown={onPointerDown}
 		onpointermove={onPointerMove}
 		onpointerup={onPointerUp}
+		onpointercancel={onPointerUp}
+		onkeydown={onKeyDown}
 	>
 		<div class="knob-pointer" style={`transform: rotate(${angleFor(value)}deg)`}></div>
 	</div>
