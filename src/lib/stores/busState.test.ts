@@ -55,4 +55,33 @@ describe('BusStateStore', () => {
 		next[1].effectIndex = 99;
 		expect(store.get(1).effectIndex).toBe(0);
 	});
+
+	describe('invalid input', () => {
+		it('get throws for an invalid channel', () => {
+			const store = new BusStateStore();
+			expect(() => store.get(0)).toThrow(RangeError);
+			expect(() => store.get(6)).toThrow(RangeError);
+		});
+
+		it('updateCtrl throws for an invalid channel', () => {
+			const store = new BusStateStore();
+			expect(() => store.updateCtrl(6, 0, 64)).toThrow(RangeError);
+		});
+
+		it('updateEffect throws for an invalid channel (no longer silently corrupts state)', () => {
+			const store = new BusStateStore();
+			expect(() => store.updateEffect(6, 20)).toThrow(RangeError);
+		});
+
+		it('updateEfxOn throws for an invalid channel', () => {
+			const store = new BusStateStore();
+			expect(() => store.updateEfxOn(6, true)).toThrow(RangeError);
+		});
+
+		it('updateCtrl throws for an out-of-range ctrlIndex', () => {
+			const store = new BusStateStore();
+			expect(() => store.updateCtrl(1, 6, 64)).toThrow(RangeError);
+			expect(() => store.updateCtrl(1, -1, 64)).toThrow(RangeError);
+		});
+	});
 });

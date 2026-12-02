@@ -19,7 +19,14 @@ export function initialAllBusState(): Record<number, BusState> {
 export class BusStateStore {
 	private channels = $state<Record<number, BusState>>(initialAllBusState());
 
+	private assertValidChannel(channel: number): void {
+		if (!(channel in this.channels)) {
+			throw new RangeError(`channel must be 1-5, got ${channel}`);
+		}
+	}
+
 	get(channel: number): BusState {
+		this.assertValidChannel(channel);
 		return this.channels[channel];
 	}
 
@@ -32,12 +39,17 @@ export class BusStateStore {
 	}
 
 	updateCtrl(channel: number, ctrlIndex: number, value: number): void {
+		this.assertValidChannel(channel);
+		if (ctrlIndex < 0 || ctrlIndex > 5) {
+			throw new RangeError(`ctrlIndex must be 0-5, got ${ctrlIndex}`);
+		}
 		const ctrl = [...this.channels[channel].ctrl] as BusState['ctrl'];
 		ctrl[ctrlIndex] = value;
 		this.channels = { ...this.channels, [channel]: { ...this.channels[channel], ctrl } };
 	}
 
 	updateEffect(channel: number, effectIndex: number): void {
+		this.assertValidChannel(channel);
 		this.channels = {
 			...this.channels,
 			[channel]: { ...this.channels[channel], effectIndex }
@@ -45,6 +57,7 @@ export class BusStateStore {
 	}
 
 	updateEfxOn(channel: number, efxOn: boolean): void {
+		this.assertValidChannel(channel);
 		this.channels = { ...this.channels, [channel]: { ...this.channels[channel], efxOn } };
 	}
 }
