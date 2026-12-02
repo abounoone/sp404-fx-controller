@@ -2,6 +2,14 @@ import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+function resolveBasePath(value: string | undefined): '' | `/${string}` {
+	if (!value) return '';
+	if (!value.startsWith('/')) {
+		throw new Error(`BASE_PATH must start with "/", got "${value}"`);
+	}
+	return value as `/${string}`;
+}
+
 export default defineConfig({
 	plugins: [
 		sveltekit({
@@ -20,7 +28,7 @@ export default defineConfig({
 			}),
 
 			paths: {
-				base: process.env.BASE_PATH ?? ''
+				base: resolveBasePath(process.env.BASE_PATH)
 			}
 		})
 	],
