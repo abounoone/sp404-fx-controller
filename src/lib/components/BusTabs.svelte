@@ -20,7 +20,11 @@
 <header class="bus-tabs">
 	<nav>
 		{#each CHANNELS as ch (ch.channel)}
-			<button class:active={ch.channel === activeChannel} onclick={() => onselectchannel(ch.channel)}>
+			<button
+				class:active={ch.channel === activeChannel}
+				aria-current={ch.channel === activeChannel ? 'page' : undefined}
+				onclick={() => onselectchannel(ch.channel)}
+			>
 				{ch.label}
 			</button>
 		{/each}
