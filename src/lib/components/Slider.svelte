@@ -18,6 +18,7 @@
 		min="0"
 		max="127"
 		{value}
+		aria-label={label}
 		oninput={(e) => onchange(Number((e.target as HTMLInputElement).value))}
 	/>
 	<span class="slider-value">{value}</span>
