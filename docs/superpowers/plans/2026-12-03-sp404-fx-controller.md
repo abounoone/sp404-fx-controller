@@ -57,7 +57,7 @@ Expected: `DEV SERVER OK` printed, no errors in the earlier output.
 - [ ] **Step 3: Run the scaffolded test suite**
 
 ```bash
-npm run test -- --run
+npx vitest run
 ```
 
 Expected: PASS (the scaffolder's own smoke test, usually `src/demo.spec.ts` or similar).
@@ -148,7 +148,7 @@ Open `vite.config.ts`. Inside the `test: { ... }` block the scaffolder generated
 
 ```bash
 npm run check
-npm run test -- --run
+npx vitest run
 ```
 
 Expected: both PASS.
@@ -227,7 +227,7 @@ describe('effects-data', () => {
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-npm run test -- --run effects-data
+npx vitest run effects-data
 ```
 
 Expected: FAIL with "Cannot find module './effects-data'" or similar.
@@ -393,7 +393,7 @@ export function effectsForChannel(channel: number): string[] {
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-npm run test -- --run effects-data
+npx vitest run effects-data
 ```
 
 Expected: PASS, 8 tests.
@@ -480,7 +480,7 @@ describe('efxSwitchValue', () => {
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-npm run test -- --run midi.test
+npx vitest run midi.test
 ```
 
 Expected: FAIL, module not found.
@@ -588,7 +588,7 @@ export class MidiConnection {
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-npm run test -- --run midi.test
+npx vitest run midi.test
 ```
 
 Expected: PASS, 12 tests.
@@ -677,7 +677,7 @@ describe('param-labels', () => {
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-npm run test -- --run param-labels
+npx vitest run param-labels
 ```
 
 Expected: FAIL, module not found.
@@ -734,7 +734,7 @@ export function setLabelOverride(
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-npm run test -- --run param-labels
+npx vitest run param-labels
 ```
 
 Expected: PASS, 7 tests.
@@ -823,7 +823,7 @@ describe('BusStateStore', () => {
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-npm run test -- --run busState
+npx vitest run busState
 ```
 
 Expected: FAIL, module not found.
@@ -891,7 +891,7 @@ export function createBusStateStore(): BusStateStore {
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-npm run test -- --run busState
+npx vitest run busState
 ```
 
 Expected: PASS, 7 tests.
@@ -976,7 +976,7 @@ describe('preset storage', () => {
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-npm run test -- --run presets
+npx vitest run presets
 ```
 
 Expected: FAIL, module not found.
@@ -1039,7 +1039,7 @@ export async function deletePreset(id: string): Promise<void> {
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-npm run test -- --run presets
+npx vitest run presets
 ```
 
 Expected: PASS, 5 tests.
@@ -2154,7 +2154,7 @@ Expected: PASS.
 - [ ] **Step 3: Run the full test suite**
 
 ```bash
-npm run test -- --run
+npx vitest run
 ```
 
 Expected: PASS, all suites from Tasks 4-8.
