@@ -1336,7 +1336,7 @@ git commit -m "feat: add Knob component for Mixer view"
 ```svelte
 <!-- src/lib/components/BusTabs.svelte -->
 <script lang="ts">
-	import { CHANNELS } from '#lib/effects-data';
+	import { CHANNELS } from '#lib/effects-data.ts';
 
 	let {
 		activeChannel,
@@ -1447,9 +1447,9 @@ git commit -m "feat: add BusTabs header component"
 ```svelte
 <!-- src/lib/components/EffectJamView.svelte -->
 <script lang="ts">
-	import type { BusState } from '#lib/stores/busState.svelte';
-	import { effectsForChannel } from '#lib/effects-data';
-	import { labelsFor, type LabelOverrides } from '#lib/param-labels';
+	import type { BusState } from '#lib/stores/busState.svelte.ts';
+	import { effectsForChannel } from '#lib/effects-data.ts';
+	import { labelsFor, type LabelOverrides } from '#lib/param-labels.ts';
 	import Slider from './Slider.svelte';
 
 	let {
@@ -1569,9 +1569,9 @@ git commit -m "feat: add EffectJamView component"
 ```svelte
 <!-- src/lib/components/MixerView.svelte -->
 <script lang="ts">
-	import type { BusState } from '#lib/stores/busState.svelte';
-	import { effectsForChannel } from '#lib/effects-data';
-	import { labelsFor, type LabelOverrides } from '#lib/param-labels';
+	import type { BusState } from '#lib/stores/busState.svelte.ts';
+	import { effectsForChannel } from '#lib/effects-data.ts';
+	import { labelsFor, type LabelOverrides } from '#lib/param-labels.ts';
 	import Knob from './Knob.svelte';
 
 	let {
@@ -1679,7 +1679,7 @@ git commit -m "feat: add MixerView component"
 ```svelte
 <!-- src/lib/components/PresetsPanel.svelte -->
 <script lang="ts">
-	import type { Preset } from '#lib/presets';
+	import type { Preset } from '#lib/presets.ts';
 
 	let {
 		presets,
@@ -1809,7 +1809,7 @@ Includes the MIDI output picker and the per-effect Ctrl-label renaming UI descri
 ```svelte
 <!-- src/lib/components/SettingsView.svelte -->
 <script lang="ts">
-	import type { MidiConnectionState, MidiOutputInfo } from '#lib/midi';
+	import type { MidiConnectionState, MidiOutputInfo } from '#lib/midi.ts';
 
 	let {
 		connection,
@@ -1985,17 +1985,17 @@ git commit -m "feat: add SettingsView component with MIDI picker and label edito
 	import MixerView from '#lib/components/MixerView.svelte';
 	import PresetsPanel from '#lib/components/PresetsPanel.svelte';
 	import SettingsView from '#lib/components/SettingsView.svelte';
-	import { createBusStateStore } from '#lib/stores/busState.svelte';
-	import { CTRL_CC_BY_INDEX, MIDI_CC, MidiConnection, buildControlChangeMessage, efxSwitchValue } from '#lib/midi';
-	import { effectsForChannel } from '#lib/effects-data';
+	import { createBusStateStore } from '#lib/stores/busState.svelte.ts';
+	import { CTRL_CC_BY_INDEX, MIDI_CC, MidiConnection, buildControlChangeMessage, efxSwitchValue } from '#lib/midi.ts';
+	import { effectsForChannel } from '#lib/effects-data.ts';
 	import {
 		loadOverrides,
 		saveOverrides,
 		setLabelOverride,
 		labelsFor,
 		type LabelOverrides
-	} from '#lib/param-labels';
-	import { deletePreset, listPresets, loadPresetChannels, savePreset, type Preset } from '#lib/presets';
+	} from '#lib/param-labels.ts';
+	import { deletePreset, listPresets, loadPresetChannels, savePreset, type Preset } from '#lib/presets.ts';
 
 	const busState = createBusStateStore();
 	const midi = new MidiConnection();
