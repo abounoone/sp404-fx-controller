@@ -34,7 +34,11 @@
 	}
 
 	function handleSaveLabels() {
-		onsavelabels(editableLabels);
+		const sanitized = editableLabels.map((label, i) => {
+			const trimmed = label.trim();
+			return trimmed.length > 0 ? trimmed : `Ctrl ${i + 1}`;
+		});
+		onsavelabels(sanitized);
 	}
 </script>
 
@@ -85,7 +89,11 @@
 		</p>
 		<div class="label-editor">
 			{#each editableLabels as label, i (i)}
-				<input value={label} oninput={(e) => updateLabel(i, (e.target as HTMLInputElement).value)} />
+				<input
+					value={label}
+					aria-label={`Ctrl ${i + 1} label`}
+					oninput={(e) => updateLabel(i, (e.target as HTMLInputElement).value)}
+				/>
 			{/each}
 		</div>
 		<button onclick={handleSaveLabels}>Save labels</button>
