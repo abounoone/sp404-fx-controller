@@ -2289,6 +2289,22 @@ git add static/icon.svg static/icon-192.png static/icon-512.png scripts/generate
 git commit -m "feat: add PWA manifest, generated icons, and service worker"
 ```
 
+**Addendum — what actually shipped (as-built, differs from Steps 1-6's code above):**
+
+The installed `@vite-pwa/sveltekit@2.0.6` has no `SvelteKitPWA(...)` sibling-plugin export for this SvelteKit version (`3.4.1`) — that export only exists in a `legacy` sub-path for older SvelteKit. The real API for this version is `withPwa(kitConfig, pwaOptions)`, which *wraps* the existing `sveltekit()`-equivalent config object (the same one holding `compilerOptions`/`adapter`/`paths` from Task 9) rather than sitting beside it as a second plugin. See the actual `vite.config.ts` on disk for the working shape.
+
+Two more pieces were required beyond the plan's original file list, because `@vite-pwa/sveltekit` sets `disableTransformIndexHtmlPluginHooks = true` and does not inject the manifest `<link>`/SW-registration `<script>` into `src/app.html` at all — instead it exposes them through a `virtual:pwa-info` module meant to be rendered from Svelte itself:
+- `src/routes/+layout.svelte` — imports `{ pwaInfo } from 'virtual:pwa-info'` and renders `{@html pwaInfo.webManifest.linkTag}` / `{@html pwaInfo.registerSW?.scriptTag ?? ''}` inside `<svelte:head>`, guarded by `{#if pwaInfo}`.
+- `src/app.d.ts` — adds `/// <reference types="@unplugin-pwa/core/info" />` so `virtual:pwa-info`'s types resolve for `svelte-check`.
+
+`src/app.html` itself needed no change (confirmed by inspecting the built output — no manifest/SW tags are injected there).
+
+`generateSW.globStrict: false` was added to the PWA options because the plugin's default `prerendered/**/*.{html,json}` glob never matches anything in this pure-client SPA (no prerendered routes), which otherwise hard-fails the build; this downgrades that specific mismatch to a (harmless, expected) build-time warning.
+
+`scripts/generate-icons.mjs`'s `sharp(...).toFile(...)` call needed a string path (`fileURLToPath(new URL(...))`), not a bare `URL` object — the installed `sharp` version throws on a raw `URL`.
+
+An additional dependency, `magicast`, was pulled in as a peer dependency `@vite-pwa/sveltekit`'s `generateSW` step requires.
+
 ---
 
 ### Task 19: Deployment notes
