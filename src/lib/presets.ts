@@ -23,7 +23,10 @@ export async function savePreset(
 	name: string,
 	channels: Record<number, BusState>
 ): Promise<Preset> {
-	const preset = serializePreset(name, channels);
+	const existing = (await listPresets()).find((p) => p.name === name);
+	const preset: Preset = existing
+		? { ...serializePreset(name, channels), id: existing.id, createdAt: existing.createdAt }
+		: serializePreset(name, channels);
 	await set(KEY_PREFIX + preset.id, preset);
 	return preset;
 }

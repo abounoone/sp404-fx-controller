@@ -27,6 +27,7 @@
 	let showSettings = $state(false);
 	let overrides = $state<LabelOverrides>({});
 	let presets = $state<Preset[]>([]);
+	let presetError = $state<string | null>(null);
 	let outputs = $state(midi.listOutputs());
 	let connection = $state(midi.state);
 
@@ -65,18 +66,33 @@
 	}
 
 	async function handleCreatePreset(name: string) {
-		await savePreset(name, busState.getAll());
-		presets = await listPresets();
+		try {
+			await savePreset(name, busState.getAll());
+			presets = await listPresets();
+			presetError = null;
+		} catch (err) {
+			presetError = `Failed to save preset: ${err instanceof Error ? err.message : String(err)}`;
+		}
 	}
 
 	async function handleRecallPreset(id: string) {
-		const channels = await loadPresetChannels(id);
-		if (channels) busState.setAll(channels);
+		try {
+			const channels = await loadPresetChannels(id);
+			if (channels) busState.setAll(channels);
+			presetError = null;
+		} catch (err) {
+			presetError = `Failed to recall preset: ${err instanceof Error ? err.message : String(err)}`;
+		}
 	}
 
 	async function handleDeletePreset(id: string) {
-		await deletePreset(id);
-		presets = await listPresets();
+		try {
+			await deletePreset(id);
+			presets = await listPresets();
+			presetError = null;
+		} catch (err) {
+			presetError = `Failed to delete preset: ${err instanceof Error ? err.message : String(err)}`;
+		}
 	}
 
 	async function handleRetryMidi() {
@@ -89,6 +105,7 @@
 <BusTabs
 	{activeChannel}
 	{mode}
+	connectionStatus={connection.status}
 	onselectchannel={(ch) => (activeChannel = ch)}
 	ontogglemode={() => (mode = mode === 'jam' ? 'mixer' : 'jam')}
 	onopensettings={() => (showSettings = true)}
@@ -111,6 +128,10 @@
 		onselecteffect={handleSelectEffect}
 		onctrlchange={handleCtrlChange}
 	/>
+{/if}
+
+{#if presetError}
+	<p class="preset-error" role="alert">{presetError}</p>
 {/if}
 
 <button class="presets-fab" onclick={() => (showPresets = true)}>Presets</button>
@@ -149,6 +170,19 @@
 			system-ui,
 			-apple-system,
 			sans-serif;
+	}
+	.preset-error {
+		position: fixed;
+		bottom: 64px;
+		right: 16px;
+		max-width: 240px;
+		margin: 0;
+		padding: 8px 12px;
+		background: #3a1a1a;
+		color: #ff8a80;
+		border-radius: 8px;
+		font-size: 0.8rem;
+		z-index: 15;
 	}
 	.presets-fab {
 		position: fixed;

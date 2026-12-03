@@ -5,12 +5,14 @@
 	let {
 		activeChannel,
 		mode,
+		connectionStatus,
 		onselectchannel,
 		ontogglemode,
 		onopensettings
 	}: {
 		activeChannel: number;
 		mode: 'jam' | 'mixer';
+		connectionStatus: 'unsupported' | 'disconnected' | 'connected' | 'no-access';
 		onselectchannel: (channel: number) => void;
 		ontogglemode: () => void;
 		onopensettings: () => void;
@@ -30,6 +32,9 @@
 		{/each}
 	</nav>
 	<div class="actions">
+		{#if connectionStatus !== 'connected'}
+			<span class="midi-warning" role="status">MIDI: {connectionStatus}</span>
+		{/if}
 		<button class="mode-toggle" onclick={ontogglemode}>
 			{mode === 'jam' ? 'Effect Jam' : 'Mixer'}
 		</button>
@@ -71,6 +76,14 @@
 		display: flex;
 		gap: 8px;
 		align-items: center;
+	}
+	.midi-warning {
+		font-size: 0.75rem;
+		color: #ff8a80;
+		background: #3a1a1a;
+		padding: 4px 8px;
+		border-radius: 12px;
+		white-space: nowrap;
 	}
 	.mode-toggle {
 		background: #333;

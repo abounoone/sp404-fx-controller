@@ -51,4 +51,16 @@ describe('preset storage', () => {
 		const presets = await listPresets();
 		expect(presets.find((p) => p.id === saved.id)).toBeUndefined();
 	});
+
+	it('savePreset overwrites an existing preset with the same name instead of duplicating it', async () => {
+		const channels = initialAllBusState();
+		const first = await savePreset('MySet', channels);
+		channels[1].effectIndex = 10;
+		const second = await savePreset('MySet', channels);
+
+		expect(second.id).toBe(first.id);
+		const presets = await listPresets();
+		expect(presets.filter((p) => p.name === 'MySet')).toHaveLength(1);
+		expect((await loadPresetChannels(second.id))?.[1].effectIndex).toBe(10);
+	});
 });
