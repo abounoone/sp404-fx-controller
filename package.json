@@ -25,6 +25,8 @@
 		"@types/node": "^26.6.11",
 		"@vite-pwa/sveltekit": "^2.0.6",
 		"fake-indexeddb": "^6.2.8",
+		"magicast": "^0.5.5",
+		"sharp": "^0.35.6",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",

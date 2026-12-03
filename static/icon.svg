@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0c0c0c"/>
+  <circle cx="256" cy="200" r="104" fill="none" stroke="#ffb74d" stroke-width="18"/>
+  <circle cx="256" cy="200" r="8" fill="#ffb74d"/>
+  <rect x="150" y="200" width="6" height="92" fill="#ffb74d" transform="rotate(-25 256 200)"/>
+  <text x="256" y="420" font-family="system-ui, sans-serif" font-size="88" font-weight="700"
+        fill="#e879f9" text-anchor="middle">FX</text>
+</svg>
