@@ -1,2 +1,164 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<!-- src/routes/+page.svelte -->
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import BusTabs from '#lib/components/BusTabs.svelte';
+	import EffectJamView from '#lib/components/EffectJamView.svelte';
+	import MixerView from '#lib/components/MixerView.svelte';
+	import PresetsPanel from '#lib/components/PresetsPanel.svelte';
+	import SettingsView from '#lib/components/SettingsView.svelte';
+	import { createBusStateStore } from '#lib/stores/busState.svelte.ts';
+	import { CTRL_CC_BY_INDEX, MIDI_CC, MidiConnection, buildControlChangeMessage, efxSwitchValue } from '#lib/midi.ts';
+	import { effectsForChannel } from '#lib/effects-data.ts';
+	import {
+		loadOverrides,
+		saveOverrides,
+		setLabelOverride,
+		labelsFor,
+		type LabelOverrides
+	} from '#lib/param-labels.ts';
+	import { deletePreset, listPresets, loadPresetChannels, savePreset, type Preset } from '#lib/presets.ts';
+
+	const busState = createBusStateStore();
+	const midi = new MidiConnection();
+
+	let activeChannel = $state(1);
+	let mode = $state<'jam' | 'mixer'>('jam');
+	let showPresets = $state(false);
+	let showSettings = $state(false);
+	let overrides = $state<LabelOverrides>({});
+	let presets = $state<Preset[]>([]);
+	let outputs = $state(midi.listOutputs());
+	let connection = $state(midi.state);
+
+	onMount(async () => {
+		overrides = loadOverrides();
+		presets = await listPresets();
+		await midi.connect();
+		connection = midi.state;
+		outputs = midi.listOutputs();
+	});
+
+	function currentEffectName(channel: number) {
+		const effects = effectsForChannel(channel);
+		return effects[busState.get(channel).effectIndex] ?? 'Off';
+	}
+
+	function handleCtrlChange(ctrlIndex: number, value: number) {
+		busState.updateCtrl(activeChannel, ctrlIndex, value);
+		midi.send(buildControlChangeMessage(activeChannel, CTRL_CC_BY_INDEX[ctrlIndex], value));
+	}
+
+	function handleSelectEffect(index: number) {
+		busState.updateEffect(activeChannel, index);
+		midi.send(buildControlChangeMessage(activeChannel, MIDI_CC.EFX_NUMBER, index));
+	}
+
+	function handleToggleEfx() {
+		const next = !busState.get(activeChannel).efxOn;
+		busState.updateEfxOn(activeChannel, next);
+		midi.send(buildControlChangeMessage(activeChannel, MIDI_CC.EFX_SWITCH, efxSwitchValue(next)));
+	}
+
+	function handleSaveLabels(labels: string[]) {
+		overrides = setLabelOverride(overrides, String(activeChannel), currentEffectName(activeChannel), labels);
+		saveOverrides(overrides);
+	}
+
+	async function handleCreatePreset(name: string) {
+		await savePreset(name, busState.getAll());
+		presets = await listPresets();
+	}
+
+	async function handleRecallPreset(id: string) {
+		const channels = await loadPresetChannels(id);
+		if (channels) busState.setAll(channels);
+	}
+
+	async function handleDeletePreset(id: string) {
+		await deletePreset(id);
+		presets = await listPresets();
+	}
+
+	async function handleRetryMidi() {
+		await midi.connect();
+		connection = midi.state;
+		outputs = midi.listOutputs();
+	}
+</script>
+
+<BusTabs
+	{activeChannel}
+	{mode}
+	onselectchannel={(ch) => (activeChannel = ch)}
+	ontogglemode={() => (mode = mode === 'jam' ? 'mixer' : 'jam')}
+	onopensettings={() => (showSettings = true)}
+/>
+
+{#if mode === 'jam'}
+	<EffectJamView
+		channel={activeChannel}
+		state={busState.get(activeChannel)}
+		labelOverrides={overrides}
+		onselecteffect={handleSelectEffect}
+		ontoggleefx={handleToggleEfx}
+		onctrlchange={handleCtrlChange}
+	/>
+{:else}
+	<MixerView
+		channel={activeChannel}
+		state={busState.get(activeChannel)}
+		labelOverrides={overrides}
+		onselecteffect={handleSelectEffect}
+		onctrlchange={handleCtrlChange}
+	/>
+{/if}
+
+<button class="presets-fab" onclick={() => (showPresets = true)}>Presets</button>
+
+{#if showPresets}
+	<PresetsPanel
+		{presets}
+		oncreate={handleCreatePreset}
+		onrecall={handleRecallPreset}
+		ondelete={handleDeletePreset}
+		onclose={() => (showPresets = false)}
+	/>
+{/if}
+
+{#if showSettings}
+	<SettingsView
+		{connection}
+		{outputs}
+		selectedOutputId={midi.selectedOutputId}
+		currentChannel={activeChannel}
+		currentEffectName={currentEffectName(activeChannel)}
+		currentLabels={labelsFor(String(activeChannel), currentEffectName(activeChannel), overrides)}
+		onselectoutput={(id) => midi.selectOutput(id)}
+		onretry={handleRetryMidi}
+		onsavelabels={handleSaveLabels}
+		onclose={() => (showSettings = false)}
+	/>
+{/if}
+
+<style>
+	:global(body) {
+		margin: 0;
+		background: #0c0c0c;
+		color: #eee;
+		font-family:
+			system-ui,
+			-apple-system,
+			sans-serif;
+	}
+	.presets-fab {
+		position: fixed;
+		bottom: 16px;
+		right: 16px;
+		background: #333;
+		color: #fff;
+		border: none;
+		border-radius: 24px;
+		padding: 10px 20px;
+		z-index: 15;
+	}
+</style>
