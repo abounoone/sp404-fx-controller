@@ -32,22 +32,26 @@
 		<button onclick={onclose}>Close</button>
 	</header>
 
-	<div class="new-preset">
+	<form class="new-preset" onsubmit={(e) => { e.preventDefault(); handleCreate(); }}>
 		<input placeholder="Preset name" bind:value={newName} />
-		<button onclick={handleCreate}>Save current</button>
-	</div>
+		<button type="submit">Save current</button>
+	</form>
 
-	<ul>
-		{#each presets as preset (preset.id)}
-			<li>
-				<span>{preset.name}</span>
-				<div class="row-actions">
-					<button onclick={() => onrecall(preset.id)}>Recall</button>
-					<button onclick={() => ondelete(preset.id)}>Delete</button>
-				</div>
-			</li>
-		{/each}
-	</ul>
+	{#if presets.length === 0}
+		<p class="empty-state">No presets yet.</p>
+	{:else}
+		<ul>
+			{#each presets as preset (preset.id)}
+				<li>
+					<span>{preset.name}</span>
+					<div class="row-actions">
+						<button onclick={() => onrecall(preset.id)}>Recall</button>
+						<button onclick={() => ondelete(preset.id)}>Delete</button>
+					</div>
+				</li>
+			{/each}
+		</ul>
+	{/if}
 </div>
 
 <style>
@@ -77,6 +81,10 @@
 		border: 1px solid #333;
 		color: #eee;
 		border-radius: 6px;
+	}
+	.empty-state {
+		color: #888;
+		font-size: 0.9rem;
 	}
 	ul {
 		list-style: none;
