@@ -1843,6 +1843,7 @@ Includes the MIDI output picker and the per-effect Ctrl-label renaming UI descri
 		onclose: () => void;
 	} = $props();
 
+	// svelte-ignore state_referenced_locally
 	let editableLabels = $state<string[]>([...currentLabels]);
 
 	function updateLabel(index: number, value: string) {
