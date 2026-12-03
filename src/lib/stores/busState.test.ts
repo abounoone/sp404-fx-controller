@@ -56,6 +56,13 @@ describe('BusStateStore', () => {
 		expect(store.get(1).effectIndex).toBe(0);
 	});
 
+	// Note: this Vitest project runs under environment: 'node', where $state()
+	// never produces a real reactive Proxy, so this test can't regress-guard
+	// the Proxy-wrapping bug that originally broke getAll() in a real browser
+	// (structuredClone throws DataCloneError on a live $state proxy). That bug
+	// was caught via manual/Playwright browser testing, not this test. Keeping
+	// it anyway: it still catches a future BusState field that isn't
+	// structured-clone-safe (a function, class instance, Symbol, etc).
 	it('getAll returns a value that survives structuredClone (needed by presets.ts)', () => {
 		const store = new BusStateStore();
 		store.updateEffect(2, 5);
