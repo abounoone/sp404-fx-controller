@@ -26,6 +26,7 @@
 		onclose: () => void;
 	} = $props();
 
+	// svelte-ignore state_referenced_locally
 	let editableLabels = $state<string[]>([...currentLabels]);
 
 	function updateLabel(index: number, value: string) {
