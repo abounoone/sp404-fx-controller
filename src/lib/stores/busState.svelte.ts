@@ -31,7 +31,7 @@ export class BusStateStore {
 	}
 
 	getAll(): Record<number, BusState> {
-		return this.channels;
+		return $state.snapshot(this.channels);
 	}
 
 	setAll(next: Record<number, BusState>): void {

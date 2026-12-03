@@ -56,6 +56,13 @@ describe('BusStateStore', () => {
 		expect(store.get(1).effectIndex).toBe(0);
 	});
 
+	it('getAll returns a value that survives structuredClone (needed by presets.ts)', () => {
+		const store = new BusStateStore();
+		store.updateEffect(2, 5);
+		const snapshot = store.getAll();
+		expect(() => structuredClone(snapshot)).not.toThrow();
+	});
+
 	describe('invalid input', () => {
 		it('get throws for an invalid channel', () => {
 			const store = new BusStateStore();
