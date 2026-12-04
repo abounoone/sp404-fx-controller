@@ -53,7 +53,7 @@
 <div class="jam-view {group}">
 	<div class="jam-heading">
 		<div>
-			<p class="kicker">LIVE EFFECT CONTROL · {groupLabel}</p>
+			<p class="kicker">SOUND PAINTING · {groupLabel}</p>
 			<h1>{effectName}</h1>
 		</div>
 		<div class="active-readout" aria-live="polite">
@@ -65,7 +65,7 @@
 	<FrequencyVisualizer values={state.ctrl} />
 
 	<section class="performance-panel" aria-label="Performance effects">
-		<div class="panel-label"><span>PERFORMANCE BANK</span><span>{quickEffects.length} pads</span></div>
+		<div class="panel-label"><span>BRUSH TRAY</span><span>{quickEffects.length} swatches</span></div>
 		<div class="quick-grid">
 			{#each quickEffects as item (item.lookup)}
 				<EffectPad
@@ -86,7 +86,7 @@
 	</section>
 
 	<section class="catalog-panel" aria-label="All effects">
-		<div class="panel-label"><span>LIVE EFFECT PAD MATRIX</span><span>{effects.length} touch pads</span></div>
+		<div class="panel-label"><span>PAINT BOARD</span><span>{effects.length} swatches</span></div>
 		<div class="effect-grid">
 			{#each effects as name, index (index)}
 				<EffectPad
@@ -105,9 +105,8 @@
 
 <style>
 	.jam-view {
-		--accent: #e8c66a;
-		--accent-soft: rgba(232, 198, 106, 0.18);
-		--pad-fill: rgba(91, 75, 38, 0.44);
+		--accent: #ef5a3c;
+		--accent-soft: rgba(239, 90, 60, 0.18);
 		max-width: 1120px;
 		margin: 0 auto;
 		min-height: calc(100dvh - 82px);
@@ -116,9 +115,10 @@
 		gap: 18px;
 		padding: 28px 24px 44px;
 		box-sizing: border-box;
+		background: radial-gradient(circle at 5% 18%, rgba(240,79,47,0.12), transparent 22%);
 	}
-	.jam-view.bus34 { --accent: #8de6a8; --accent-soft: rgba(141, 230, 168, 0.17); --pad-fill: rgba(28, 91, 63, 0.48); }
-	.jam-view.input { --accent: #72d9d0; --accent-soft: rgba(114, 217, 208, 0.17); --pad-fill: rgba(25, 83, 82, 0.48); }
+	.jam-view.bus34 { --accent: #2f7d32; --accent-soft: rgba(47, 125, 50, 0.16); background: radial-gradient(circle at 5% 18%, rgba(47,125,50,0.12), transparent 22%); }
+	.jam-view.input { --accent: #147d92; --accent-soft: rgba(20, 125, 146, 0.16); background: radial-gradient(circle at 5% 18%, rgba(20,125,146,0.12), transparent 22%); }
 	.jam-heading {
 		display: flex;
 		align-items: flex-end;
@@ -133,7 +133,7 @@
 	}
 	.kicker {
 		margin: 0 0 8px;
-		color: #957d76;
+		color: #806d5d;
 		font-size: 0.66rem;
 		font-weight: 700;
 	}
@@ -143,16 +143,16 @@
 		font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 		font-weight: 600;
 		letter-spacing: -0.05em;
-		color: #f9eee8;
+		color: #241f1a;
 	}
 	.active-readout {
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
 		padding: 9px 12px;
-		border: 1px solid rgba(255,255,255,0.12);
-		border-radius: 999px;
-		color: #a7928b;
+		border: 2px solid #241f1a;
+		border-radius: 8px 17px 7px 13px;
+		color: #5d4c40;
 		font-size: 0.62rem;
 		font-weight: 700;
 		white-space: nowrap;
@@ -162,7 +162,7 @@
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
-		background: #6a5650;
+		background: #b6a797;
 	}
 	.readout-dot.on, .switch-led { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 	.performance-panel, .control-panel, .catalog-panel {
@@ -177,11 +177,11 @@
 		justify-content: space-between;
 		gap: 12px;
 		margin: 0 2px 12px;
-		color: #9f8981;
+		color: #806d5d;
 		font-size: 0.62rem;
 		font-weight: 800;
 	}
-	.panel-label span:last-child { color: #735f59; }
+	.panel-label span:last-child { color: #a18d7a; }
 	.quick-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -193,16 +193,17 @@
 		gap: 8px;
 		margin-top: 12px;
 		padding: 10px 14px;
-		border: 1px solid rgba(255,255,255,0.16);
 		border-radius: 12px;
-		background: rgba(31, 19, 17, 0.75);
-		color: #8e7c75;
+		border: 2px solid #241f1a;
+		background: #f6efe3;
+		color: #806d5d;
 		font: 800 0.7rem/1 'SFMono-Regular', Consolas, monospace;
 		letter-spacing: 0.08em;
+		box-shadow: 3px 4px 0 rgba(36,31,26,0.16);
 		transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 	}
 	.efx-switch .switch-led { box-shadow: none; }
-	.efx-switch.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+	.efx-switch.on { color: #fffaf0; border-color: #241f1a; background: var(--accent); }
 	.control-panel { background: transparent; }
 	.catalog-panel { background: transparent; }
 	.effect-grid {

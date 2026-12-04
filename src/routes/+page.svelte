@@ -253,20 +253,22 @@
 	:global(body) {
 		margin: 0;
 		min-width: 320px;
-		background: #071713;
-		color: #eee;
+		background: #e8dfd0;
+		color: #241f1a;
 		font-family:
 			system-ui,
 			-apple-system,
 			sans-serif;
 	}
 	:global(button), :global(input) { font: inherit; }
-	:global(::selection) { background: #a7f3c1; color: #071713; }
+	:global(::selection) { background: #f04f2f; color: #fffaf0; }
 	.app-surface {
 		background:
-			radial-gradient(circle at 15% 0%, rgba(91, 220, 159, 0.14), transparent 31%),
-			radial-gradient(circle at 85% 12%, rgba(67, 190, 208, 0.11), transparent 28%),
-			linear-gradient(180deg, #0b211b 0%, #071713 72%);
+			radial-gradient(circle at 10% 3%, rgba(239, 82, 45, 0.12), transparent 25%),
+			radial-gradient(circle at 88% 16%, rgba(40, 105, 208, 0.12), transparent 28%),
+			repeating-linear-gradient(0deg, rgba(62, 48, 36, 0.028) 0 1px, transparent 1px 5px),
+			#e8dfd0;
+		min-height: 100dvh;
 	}
 	@media (max-width: 900px) and (orientation: landscape) {
 		:global(body) { overflow-x: hidden; }
@@ -279,8 +281,8 @@
 		max-width: 240px;
 		margin: 0;
 		padding: 8px 12px;
-		background: #3a1a1a;
-		color: #ff8a80;
+		background: #241f1a;
+		color: #ffad95;
 		border-radius: 8px;
 		font-size: 0.8rem;
 		z-index: 15;
@@ -289,10 +291,10 @@
 		position: fixed;
 		bottom: 16px;
 		right: 16px;
-		background: rgba(15, 48, 38, 0.92);
-		color: #fff;
-		border: none;
-		border-radius: 24px;
+		background: #241f1a;
+		color: #fffaf0;
+		border: 2px solid #241f1a;
+		border-radius: 8px 18px 7px 14px;
 		padding: 10px 20px;
 		z-index: 15;
 	}
@@ -300,10 +302,10 @@
 		position: fixed;
 		bottom: 16px;
 		left: 16px;
-		background: rgba(13, 49, 39, 0.94);
-		color: #a7f3c1;
-		border: 1px solid rgba(167, 243, 193, 0.45);
-		border-radius: 24px;
+		background: #f6efe3;
+		color: #241f1a;
+		border: 2px solid #241f1a;
+		border-radius: 18px 8px 14px 7px;
 		padding: 10px 18px;
 		z-index: 15;
 	}

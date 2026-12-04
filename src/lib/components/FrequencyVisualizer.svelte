@@ -9,10 +9,10 @@
 	type Palette = { name: string; core: string; hot: string; cool: string; background: string };
 
 	const palettes: Palette[] = [
-		{ name: 'MOONLIT GROVE', core: '#a7f3c1', hot: '#e8c66a', cool: '#2b8768', background: '#071b16' },
-		{ name: 'BIOLUMINESCENT MOSS', core: '#8de6a8', hot: '#d7ff9a', cool: '#1e765b', background: '#09231a' },
-		{ name: 'AURORA TIDE', core: '#72d9d0', hot: '#c4fff2', cool: '#287f82', background: '#071d22' },
-		{ name: 'EMBER BLOOM', core: '#f0b879', hot: '#ffe6ad', cool: '#8e4935', background: '#261b16' }
+		{ name: 'VERMILION STUDY', core: '#ef5a3c', hot: '#f3c342', cool: '#2f78c4', background: '#f4e8d5' },
+		{ name: 'ACID GARDEN', core: '#79b94b', hot: '#f04f2f', cool: '#147d92', background: '#e6eed6' },
+		{ name: 'ULTRAMARINE WASH', core: '#2f78c4', hot: '#ef5a3c', cool: '#43358b', background: '#dfe9f0' },
+		{ name: 'ORANGE NOISE', core: '#e68a32', hot: '#241f1a', cool: '#a63120', background: '#f2ddc7' }
 	];
 
 	let host = $state<HTMLDivElement | null>(null);
@@ -222,7 +222,7 @@
 <section class="visual-panel" aria-label="Frequency reactive 3D visualizer">
 	<div class="visual-header">
 		<div>
-			<p class="visual-kicker">FREQUENCY VISUALS</p>
+			<p class="visual-kicker">WET PAINT SPECTRUM</p>
 			<strong>{palette.name}</strong>
 		</div>
 		<div class="visual-actions">
@@ -244,22 +244,22 @@
 </section>
 
 <style>
-	.visual-panel { padding: 14px; border: 1px solid rgba(167,243,193,0.15); border-radius: 21px 14px 22px 15px; background: linear-gradient(145deg, rgba(16, 56, 44, 0.76), rgba(5, 25, 21, 0.91)); box-shadow: 0 18px 50px rgba(0,0,0,0.24), inset 0 1px rgba(214,255,222,0.08); }
+	.visual-panel { padding: 14px; border: 2px solid #241f1a; border-radius: 12px 25px 14px 21px; background: #f6efe3; box-shadow: 6px 7px 0 rgba(36,31,26,0.18); }
 	.visual-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 2px 10px; }
-	.visual-kicker { margin: 0 0 5px; color: #947f78; font: 700 0.6rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
-	.visual-header strong { color: var(--accent); font: 800 0.76rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.06em; }
+	.visual-kicker { margin: 0 0 5px; color: #806d5d; font: 700 0.6rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
+	.visual-header strong { color: #241f1a; font: 800 0.76rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.06em; }
 	.visual-actions { display: flex; gap: 6px; }
-	.visual-actions button { min-height: 34px; padding: 7px 10px; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; background: rgba(255,255,255,0.04); color: #b7a39c; font: 800 0.58rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.06em; touch-action: manipulation; }
-	.visual-actions button.linked, .visual-actions button:active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-	.visual-stage { position: relative; min-height: 250px; overflow: hidden; border: 1px solid rgba(167,243,193,0.16); border-radius: 17px 10px 19px 12px; background: radial-gradient(circle at 50% 46%, var(--visual-accent), transparent 13%), radial-gradient(ellipse at 20% 100%, rgba(85, 214, 153, 0.22), transparent 42%), radial-gradient(ellipse at 85% 0%, rgba(77, 200, 201, 0.15), transparent 36%), var(--visual-bg); }
+	.visual-actions button { min-height: 34px; padding: 7px 10px; border: 2px solid #241f1a; border-radius: 7px 13px 6px 10px; background: #fffaf0; color: #5d4c40; font: 800 0.58rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.06em; touch-action: manipulation; box-shadow: 2px 3px 0 rgba(36,31,26,0.16); }
+	.visual-actions button.linked, .visual-actions button:active { color: #fffaf0; border-color: #241f1a; background: var(--visual-accent); }
+	.visual-stage { position: relative; min-height: 250px; overflow: hidden; border: 2px solid #241f1a; border-radius: 8px 19px 11px 16px; background: radial-gradient(circle at 50% 46%, var(--visual-accent), transparent 13%), radial-gradient(ellipse at 20% 100%, rgba(239, 90, 60, 0.28), transparent 42%), radial-gradient(ellipse at 85% 0%, rgba(47, 120, 196, 0.18), transparent 36%), var(--visual-bg); }
 	.visual-stage::before, .visual-stage::after { position: absolute; inset: 0; content: ''; pointer-events: none; }
-	.visual-stage::before { z-index: 0; background: radial-gradient(circle at 18% 22%, rgba(214,255,222,0.42) 0 1px, transparent 2px), radial-gradient(circle at 76% 34%, rgba(214,255,222,0.28) 0 1px, transparent 2px), radial-gradient(circle at 63% 78%, rgba(214,255,222,0.3) 0 1px, transparent 2px); background-size: 143px 117px, 211px 173px, 179px 149px; opacity: 0.7; animation: firefly-drift 12s ease-in-out infinite alternate; }
-	.visual-stage::after { z-index: 0; background: radial-gradient(ellipse at 50% 120%, rgba(91,220,159,0.18), transparent 58%); mix-blend-mode: screen; }
+	.visual-stage::before { z-index: 0; background: radial-gradient(circle at 18% 22%, rgba(36,31,26,0.28) 0 1px, transparent 2px), radial-gradient(circle at 76% 34%, rgba(36,31,26,0.2) 0 1px, transparent 2px), radial-gradient(circle at 63% 78%, rgba(36,31,26,0.22) 0 1px, transparent 2px); background-size: 143px 117px, 211px 173px, 179px 149px; opacity: 0.7; animation: firefly-drift 12s ease-in-out infinite alternate; }
+	.visual-stage::after { z-index: 0; background: radial-gradient(ellipse at 50% 120%, rgba(239,90,60,0.22), transparent 58%); mix-blend-mode: multiply; }
 	.visual-stage :global(canvas) { position: relative; z-index: 1; display: block; width: 100%; height: 100%; opacity: 0.9; }
-	.visual-hud { position: absolute; z-index: 1; inset: 12px 14px auto; display: flex; justify-content: space-between; pointer-events: none; color: rgba(255,255,255,0.54); font: 700 0.56rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
-	.visual-hud b { color: var(--accent); }
-	.visual-mode { position: absolute; z-index: 1; right: 14px; bottom: 12px; color: rgba(255,255,255,0.44); font: 700 0.54rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
-	.visual-error { margin: 8px 2px 0; color: #ff9a8f; font: 700 0.58rem/1.2 'SFMono-Regular', Consolas, monospace; }
+	.visual-hud { position: absolute; z-index: 1; inset: 12px 14px auto; display: flex; justify-content: space-between; pointer-events: none; color: rgba(36,31,26,0.62); font: 700 0.56rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
+	.visual-hud b { color: #241f1a; }
+	.visual-mode { position: absolute; z-index: 1; right: 14px; bottom: 12px; color: rgba(36,31,26,0.56); font: 700 0.54rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
+	.visual-error { margin: 8px 2px 0; color: #a63120; font: 700 0.58rem/1.2 'SFMono-Regular', Consolas, monospace; }
 	@keyframes firefly-drift { from { transform: translate3d(-4px, 3px, 0) scale(1); } to { transform: translate3d(5px, -4px, 0) scale(1.08); } }
 	@media (prefers-reduced-motion: reduce) { .visual-stage::before { animation: none; } }
 	@media (max-width: 700px) {

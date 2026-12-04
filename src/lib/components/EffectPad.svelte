@@ -174,64 +174,59 @@
 		overflow: hidden;
 		padding: 12px;
 		box-sizing: border-box;
-		border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-		border-radius: 38% 62% 48% 52% / 56% 42% 58% 44%;
+		border: 2px solid #241f1a;
+		border-radius: 14px 31px 19px 27px;
 		background:
-			radial-gradient(circle at var(--touch-x) var(--touch-y), rgba(235, 255, 224, 0.23), transparent 19%),
-			radial-gradient(ellipse at 18% 120%, var(--accent-soft), transparent 58%),
-			linear-gradient(145deg, rgba(255,255,255,0.08), transparent 38%),
-			var(--pad-fill, rgba(25, 82, 57, 0.46));
-		color: #e7d29a;
+			radial-gradient(circle at var(--touch-x) var(--touch-y), rgba(255,255,255,0.52), transparent 15%),
+			radial-gradient(ellipse at 18% 120%, rgba(255,255,255,0.22), transparent 55%),
+			linear-gradient(115deg, rgba(255,255,255,0.25), transparent 36%),
+			var(--paint-color, #ef5a3c);
+		color: var(--paint-text, #fffaf0);
 		touch-action: none;
 		user-select: none;
 		-webkit-user-select: none;
 		cursor: none;
-		animation: pad-breathe 5.5s ease-in-out infinite alternate;
-		transition: transform 120ms ease, border-color 150ms ease, box-shadow 150ms ease, border-radius 320ms ease;
+		animation: paint-float 6s ease-in-out infinite alternate;
+		transform: rotate(var(--paint-angle, 0deg));
+		transition: transform 120ms ease, box-shadow 150ms ease, border-radius 320ms ease;
 	}
-	.pad-surface:hover, .pad-surface.active { border-color: var(--accent); box-shadow: 0 0 22px var(--accent-soft), 0 0 58px color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 54% 46% 58% 42% / 42% 57% 43% 58%; }
-	.pad-surface:active { transform: scale(0.98); }
-	.effect-pad.selected .pad-surface { border-color: var(--accent); color: var(--accent); }
-	.effect-pad.selected .pad-surface:not(.active) { box-shadow: inset 0 0 0 1px var(--accent-soft); }
-	.pad-grid {
-		position: absolute;
-		inset: 0;
-		background-image: radial-gradient(circle, rgba(214,255,222,0.16) 1px, transparent 1px);
-		background-size: 17px 17px;
-		mask-image: radial-gradient(ellipse at center, black 12%, transparent 78%);
-		transform: rotate(-4deg) scale(1.05);
+	.pad-surface::before, .pad-surface::after { position: absolute; content: ''; pointer-events: none; }
+	.pad-surface::before {
+		inset: -18px;
+		background: radial-gradient(circle at 18% 20%, rgba(36,31,26,0.2) 0 2px, transparent 3px), radial-gradient(circle at 80% 75%, rgba(36,31,26,0.18) 0 1px, transparent 2px);
+		background-size: 43px 37px, 29px 31px;
+		mix-blend-mode: multiply;
+		opacity: 0.6;
+		transform: rotate(-8deg);
 	}
-	.pad-number, .pad-axes, .pad-live, .pad-values {
-		font: 700 0.55rem/1 'SFMono-Regular', Consolas, monospace;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
+	.pad-surface::after { left: -12%; top: 35%; width: 125%; height: 18%; background: rgba(255,255,255,0.16); filter: blur(7px); transform: rotate(-9deg); }
+	.pad-surface:hover, .pad-surface.active { box-shadow: 5px 7px 0 #241f1a, 0 0 calc(18px + var(--pressure) * 22px) color-mix(in srgb, var(--paint-color) 60%, transparent); border-radius: 29px 13px 31px 17px; }
+	.pad-surface:active { transform: rotate(var(--paint-angle, 0deg)) scale(0.97); }
+	.effect-pad.selected .pad-surface { box-shadow: 5px 7px 0 #241f1a; }
+	.pad-grid { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.26) 1px, transparent 1px); background-size: 13px 13px; mix-blend-mode: soft-light; opacity: 0.55; transform: rotate(-4deg) scale(1.08); }
+	.pad-number, .pad-axes, .pad-live, .pad-values { font: 800 0.55rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 	.pad-number, .pad-axes, .pad-live, .pad-surface strong { position: relative; z-index: 1; }
-	.pad-number { opacity: 0.62; }
-	.pad-surface strong { display: block; max-width: 90%; margin-top: 21px; color: inherit; font-size: 0.86rem; }
-	.pad-axes { position: absolute; left: 12px; bottom: 12px; opacity: 0.66; }
-	.pad-live { position: absolute; right: 12px; top: 12px; color: var(--accent); opacity: 0.78; }
-	.pad-orb {
-		position: absolute;
-		left: var(--touch-x);
-		top: var(--touch-y);
-		width: 28px;
-		aspect-ratio: 1;
-		transform: translate(-50%, -50%);
-		border: 1px solid var(--accent);
-		border-radius: 50%;
-		background: var(--accent-soft);
-		box-shadow: 0 0 calc(8px + var(--pressure) * 12px) var(--accent);
-		transition: left 70ms linear, top 70ms linear;
-	}
-	.pad-orb span { position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,0.65); border-radius: 50%; }
-	.pad-values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; padding-inline: 3px; color: #806a61; }
+	.pad-number { opacity: 0.74; }
+	.pad-surface strong { display: block; max-width: 90%; margin-top: 21px; color: inherit; font-size: 0.86rem; text-shadow: 1px 1px 0 rgba(36,31,26,0.2); }
+	.pad-axes { position: absolute; left: 12px; bottom: 12px; opacity: 0.82; }
+	.pad-live { position: absolute; right: 12px; top: 12px; color: inherit; opacity: 0.88; }
+	.pad-orb { position: absolute; left: var(--touch-x); top: var(--touch-y); width: 28px; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-12deg); border: 2px solid currentColor; border-radius: 48% 52% 43% 57%; background: rgba(255,255,255,0.2); box-shadow: 3px 3px 0 rgba(36,31,26,0.34), 0 0 calc(8px + var(--pressure) * 12px) rgba(255,255,255,0.7); transition: left 70ms linear, top 70ms linear, width 100ms ease; }
+	.pad-surface.active .pad-orb { width: calc(28px + var(--pressure) * 18px); }
+	.pad-orb span { position: absolute; inset: 7px; border: 2px solid currentColor; border-radius: 50%; }
+	.pad-values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; padding-inline: 3px; color: #5d4c40; }
 	.pad-values span { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow: hidden; font-size: 0.62rem; text-align: center; }
-	.pad-values small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #735f59; font-size: 0.42rem; }
-	.effect-pad.selected .pad-values { color: var(--accent); }
+	.pad-values small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #806d5d; font-size: 0.42rem; }
+	.effect-pad.selected .pad-values { color: #241f1a; }
+	:global(.bus12) .effect-pad:nth-child(4n + 2) .pad-surface { --paint-color: #f3c342; --paint-text: #241f1a; }
+	:global(.bus12) .effect-pad:nth-child(4n + 3) .pad-surface { --paint-color: #2f78c4; }
+	:global(.bus34) .effect-pad:nth-child(4n + 1) .pad-surface { --paint-color: #79b94b; }
+	:global(.bus34) .effect-pad:nth-child(4n + 2) .pad-surface { --paint-color: #e9583d; }
+	:global(.input) .effect-pad:nth-child(4n + 1) .pad-surface { --paint-color: #58b9c9; }
+	:global(.input) .effect-pad:nth-child(4n + 2) .pad-surface { --paint-color: #e68a32; }
+	@keyframes paint-float { from { transform: rotate(var(--paint-angle, 0deg)) translateY(0); } to { transform: rotate(calc(var(--paint-angle, 0deg) + 1deg)) translateY(-2px); } }
 	@media (max-width: 700px) {
 		.effect-pad { gap: 2px; }
-		.pad-surface { min-height: 76px; height: 76px; padding: 7px; border-radius: 9px; }
+		.pad-surface { min-height: 76px; height: 76px; padding: 7px; border-radius: 10px 17px 8px 14px; }
 		.pad-surface strong { max-width: 100%; margin-top: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.62rem; }
 		.pad-number, .pad-axes, .pad-live { font-size: 0.42rem; }
 		.pad-axes { left: 7px; bottom: 7px; }
@@ -243,8 +238,8 @@
 		.pad-values small { font-size: 0.32rem; }
 	}
 	.effect-pad.compact { gap: 2px; }
-	.effect-pad.compact .pad-surface { min-height: 64px; height: 64px; padding: 6px; border-radius: 12px 16px 10px 15px; animation: none; }
-	.effect-pad.compact.active .pad-surface { animation: pad-breathe 2.8s ease-in-out infinite alternate; }
+	.effect-pad.compact .pad-surface { min-height: 64px; height: 64px; padding: 6px; border-radius: 9px 15px 8px 13px; animation: none; }
+	.effect-pad.compact.active .pad-surface { animation: paint-float 2.8s ease-in-out infinite alternate; }
 	.effect-pad.compact .pad-surface strong { max-width: 100%; margin-top: 9px; font-size: 0.62rem; }
 	.effect-pad.compact .pad-number, .effect-pad.compact .pad-axes, .effect-pad.compact .pad-live { font-size: 0.36rem; }
 	.effect-pad.compact .pad-axes { left: 6px; bottom: 6px; }
@@ -254,6 +249,5 @@
 	.effect-pad.compact .pad-values { gap: 0; padding-inline: 0; }
 	.effect-pad.compact .pad-values span { gap: 1px; font-size: 0.4rem; }
 	.effect-pad.compact .pad-values small { font-size: 0.3rem; }
-	@keyframes pad-breathe { from { transform: translateY(0) scale(0.995); } to { transform: translateY(-1px) scale(1.008); } }
 	@media (prefers-reduced-motion: reduce) { .pad-surface { animation: none; } }
 </style>
