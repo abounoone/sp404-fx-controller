@@ -33,6 +33,8 @@
 	let presetError = $state<string | null>(null);
 	let outputs = $state(midi.listOutputs());
 	let connection = $state(midi.state);
+	const wallTouchCount = new Map<number, number>();
+	const wallTouchOwnsEfx = new Set<number>();
 
 	onMount(async () => {
 		showOnboarding = localStorage.getItem('sp404-onboarding-seen') !== '1';
@@ -98,14 +100,23 @@
 	function handleWallPadStart(channel: number, effectIndex: number) {
 		activeChannel = channel;
 		handleSelectEffectForChannel(channel, effectIndex);
-		if (!busState.get(channel).efxOn) {
+		const previousTouches = wallTouchCount.get(channel) ?? 0;
+		wallTouchCount.set(channel, previousTouches + 1);
+		if (previousTouches === 0 && !busState.get(channel).efxOn) {
+			wallTouchOwnsEfx.add(channel);
 			busState.updateEfxOn(channel, true);
 			midi.send(buildControlChangeMessage(channel, MIDI_CC.EFX_SWITCH, efxSwitchValue(true)));
 		}
 	}
 
-	function handleWallPadEnd(channel: number, effectIndex: number) {
-		if (busState.get(channel).effectIndex !== effectIndex || !busState.get(channel).efxOn) return;
+	function handleWallPadEnd(channel: number, _effectIndex: number) {
+		const nextTouches = Math.max(0, (wallTouchCount.get(channel) ?? 1) - 1);
+		if (nextTouches > 0) {
+			wallTouchCount.set(channel, nextTouches);
+			return;
+		}
+		wallTouchCount.delete(channel);
+		if (!wallTouchOwnsEfx.delete(channel) || !busState.get(channel).efxOn) return;
 		busState.updateEfxOn(channel, false);
 		midi.send(buildControlChangeMessage(channel, MIDI_CC.EFX_SWITCH, efxSwitchValue(false)));
 	}
@@ -189,16 +200,18 @@
 	{/if}
 </main>
 
-<MobileControlWall
-	{activeChannel}
-	states={busState.getAll()}
-	labelOverrides={overrides}
-	onselecteffect={handleWallSelectEffect}
-	ontoggleefx={handleWallToggleEfx}
-	onpadctrlchange={handleWallPadCtrlChange}
-	 onpadstart={handleWallPadStart}
-	 onpadend={handleWallPadEnd}
-/>
+{#if mode === 'jam'}
+	<MobileControlWall
+		{activeChannel}
+		states={busState.getAll()}
+		labelOverrides={overrides}
+		onselecteffect={handleWallSelectEffect}
+		ontoggleefx={handleWallToggleEfx}
+		onpadctrlchange={handleWallPadCtrlChange}
+		onpadstart={handleWallPadStart}
+		onpadend={handleWallPadEnd}
+	/>
+{/if}
 
 {#if presetError}
 	<p class="preset-error" role="alert">{presetError}</p>

@@ -243,8 +243,9 @@
 		.pad-values small { font-size: 0.32rem; }
 	}
 	.effect-pad.compact { gap: 2px; }
-	.effect-pad.compact .pad-surface { min-height: 64px; height: 64px; padding: 6px; border-radius: 7px; }
-	.effect-pad.compact .pad-surface strong { max-width: 100%; margin-top: 9px; font-size: 0.54rem; }
+	.effect-pad.compact .pad-surface { min-height: 64px; height: 64px; padding: 6px; border-radius: 12px 16px 10px 15px; animation: none; }
+	.effect-pad.compact.active .pad-surface { animation: pad-breathe 2.8s ease-in-out infinite alternate; }
+	.effect-pad.compact .pad-surface strong { max-width: 100%; margin-top: 9px; font-size: 0.62rem; }
 	.effect-pad.compact .pad-number, .effect-pad.compact .pad-axes, .effect-pad.compact .pad-live { font-size: 0.36rem; }
 	.effect-pad.compact .pad-axes { left: 6px; bottom: 6px; }
 	.effect-pad.compact .pad-live { right: 6px; top: 6px; }
@@ -252,7 +253,7 @@
 	.effect-pad.compact .pad-orb span { inset: 5px; }
 	.effect-pad.compact .pad-values { gap: 0; padding-inline: 0; }
 	.effect-pad.compact .pad-values span { gap: 1px; font-size: 0.4rem; }
-	.effect-pad.compact .pad-values small { font-size: 0.25rem; }
+	.effect-pad.compact .pad-values small { font-size: 0.3rem; }
 	@keyframes pad-breathe { from { transform: translateY(0) scale(0.995); } to { transform: translateY(-1px) scale(1.008); } }
 	@media (prefers-reduced-motion: reduce) { .pad-surface { animation: none; } }
 </style>
