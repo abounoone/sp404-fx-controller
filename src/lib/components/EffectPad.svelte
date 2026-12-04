@@ -11,7 +11,9 @@
 		labels,
 		density = 'normal',
 		onselect,
-		onchange
+		onchange,
+		onstart = () => {},
+		onend = () => {}
 	}: {
 		name: string;
 		index: number;
@@ -21,6 +23,8 @@
 		density?: 'normal' | 'compact';
 		onselect: () => void;
 		onchange: (effectIndex: number, ctrlIndex: number, value: number) => void;
+		onstart?: () => void;
+		onend?: () => void;
 	} = $props();
 
 	let pad = $state<HTMLDivElement | null>(null);
@@ -106,6 +110,7 @@
 		if (!isTouchPointer(event) || !pad) return;
 		event.preventDefault();
 		onselect();
+		onstart();
 		(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
 		active = true;
 		lastPoint = null;
@@ -128,6 +133,7 @@
 			lastPoint = null;
 			pointerCount = 0;
 			touch = { ...touch, speed: 0 };
+			onend();
 		}
 	}
 </script>

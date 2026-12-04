@@ -95,6 +95,21 @@
 		handleToggleEfxForChannel(channel);
 	}
 
+	function handleWallPadStart(channel: number, effectIndex: number) {
+		activeChannel = channel;
+		handleSelectEffectForChannel(channel, effectIndex);
+		if (!busState.get(channel).efxOn) {
+			busState.updateEfxOn(channel, true);
+			midi.send(buildControlChangeMessage(channel, MIDI_CC.EFX_SWITCH, efxSwitchValue(true)));
+		}
+	}
+
+	function handleWallPadEnd(channel: number, effectIndex: number) {
+		if (busState.get(channel).effectIndex !== effectIndex || !busState.get(channel).efxOn) return;
+		busState.updateEfxOn(channel, false);
+		midi.send(buildControlChangeMessage(channel, MIDI_CC.EFX_SWITCH, efxSwitchValue(false)));
+	}
+
 	function handleWallPadCtrlChange(channel: number, effectIndex: number, ctrlIndex: number, value: number) {
 		busState.updateCtrl(channel, effectIndex, ctrlIndex, value);
 		if (busState.get(channel).effectIndex === effectIndex) {
@@ -181,6 +196,8 @@
 	onselecteffect={handleWallSelectEffect}
 	ontoggleefx={handleWallToggleEfx}
 	onpadctrlchange={handleWallPadCtrlChange}
+	 onpadstart={handleWallPadStart}
+	 onpadend={handleWallPadEnd}
 />
 
 {#if presetError}

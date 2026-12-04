@@ -10,7 +10,9 @@
 		labelOverrides,
 		onselecteffect,
 		ontoggleefx,
-		onpadctrlchange
+		onpadctrlchange,
+		onpadstart,
+		onpadend
 	}: {
 		activeChannel: number;
 		states: Record<number, BusState>;
@@ -18,6 +20,8 @@
 		onselecteffect: (channel: number, effectIndex: number) => void;
 		ontoggleefx: (channel: number) => void;
 		onpadctrlchange: (channel: number, effectIndex: number, ctrlIndex: number, value: number) => void;
+		onpadstart: (channel: number, effectIndex: number) => void;
+		onpadend: (channel: number, effectIndex: number) => void;
 	} = $props();
 
 	const zeroCtrl = [0, 0, 0, 0, 0, 0] as [number, number, number, number, number, number];
@@ -68,6 +72,8 @@
 							values={valuesFor(channel.channel, effectIndex)}
 							onselect={() => onselecteffect(channel.channel, effectIndex)}
 							onchange={(index, ctrlIndex, value) => onpadctrlchange(channel.channel, index, ctrlIndex, value)}
+							onstart={() => onpadstart(channel.channel, effectIndex)}
+							onend={() => onpadend(channel.channel, effectIndex)}
 						/>
 					{/each}
 				</div>
