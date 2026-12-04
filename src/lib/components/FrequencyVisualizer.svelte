@@ -214,7 +214,7 @@
 		.visual-header strong { font-size: 0.62rem; }
 		.visual-actions { gap: 4px; }
 		.visual-actions button { min-height: 28px; padding: 5px 7px; font-size: 0.48rem; }
-		.visual-stage { min-height: 142px; border-radius: 9px; }
+		.visual-stage { min-height: 112px; border-radius: 9px; }
 		.visual-hud { inset: 8px 9px auto; font-size: 0.46rem; }
 		.visual-mode { right: 9px; bottom: 8px; font-size: 0.44rem; }
 	}

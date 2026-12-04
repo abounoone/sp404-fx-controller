@@ -148,8 +148,12 @@
 		outline-offset: 3px;
 	}
 	@media (max-width: 680px) {
-		.bus-tabs { padding: 12px 12px 10px; align-items: flex-start; flex-wrap: wrap; }
-		.bus-tabs nav { order: 2; flex-basis: 100%; }
-		.actions { margin-left: auto; }
+		.bus-tabs { padding: 8px 8px 7px; gap: 8px; align-items: center; }
+		.bus-tabs nav { gap: 2px; }
+		nav button { gap: 5px; padding: 8px 7px; font-size: 0.62rem; }
+		.actions { gap: 4px; }
+		.midi-warning { display: none; }
+		.mode-toggle { padding: 8px 9px; font-size: 0.58rem; }
+		.settings { padding: 3px; font-size: 1.15rem; }
 	}
 </style>

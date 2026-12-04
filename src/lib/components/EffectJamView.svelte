@@ -253,7 +253,7 @@
 		.performance-panel > .panel-label, .performance-panel > .quick-grid { display: none; }
 		.efx-switch { margin-top: 0; padding: 8px 10px; font-size: 0.58rem; }
 		.catalog-panel { padding: 8px; border-radius: 13px; }
-		.catalog-panel .panel-label { margin: 0 1px 7px; font-size: 0.52rem; }
+		.catalog-panel .panel-label { margin: 0 1px 7px; font-size: 0.5rem; }
 		.effect-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; max-height: none; overflow: visible; padding-right: 0; }
 	}
 </style>
