@@ -35,7 +35,7 @@
 	}
 
 	function touchToggle(event: PointerEvent, channel: number) {
-		if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+		if (event.pointerType !== 'touch' && event.pointerType !== 'pen' && event.pointerType !== 'mouse') return;
 		event.preventDefault();
 		ontoggleefx(channel);
 	}

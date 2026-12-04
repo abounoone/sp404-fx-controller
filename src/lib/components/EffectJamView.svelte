@@ -44,7 +44,7 @@
 	}
 
 	function toggleFromTouch(event: PointerEvent): void {
-		if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+		if (event.pointerType !== 'touch' && event.pointerType !== 'pen' && event.pointerType !== 'mouse') return;
 		event.preventDefault();
 		ontoggleefx();
 	}
@@ -215,6 +215,7 @@
 		padding-right: 4px;
 	}
 	.efx-switch { cursor: none; touch-action: none; user-select: none; }
+	@media (pointer: fine) { .efx-switch { cursor: pointer; } }
 	@media (max-width: 700px) {
 		.jam-view { gap: 10px; padding: 10px 8px 24px; }
 		.jam-heading { align-items: center; gap: 8px; padding-bottom: 2px; }

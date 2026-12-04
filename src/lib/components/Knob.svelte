@@ -19,7 +19,7 @@
 	}
 
 	function onPointerDown(e: PointerEvent) {
-		if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+		if (e.pointerType !== 'touch' && e.pointerType !== 'pen' && e.pointerType !== 'mouse') return;
 		e.preventDefault();
 		dragging = true;
 		startY = e.clientY;
@@ -28,7 +28,7 @@
 	}
 
 	function onPointerMove(e: PointerEvent) {
-		if (!dragging || (e.pointerType !== 'touch' && e.pointerType !== 'pen')) return;
+		if (!dragging || (e.pointerType !== 'touch' && e.pointerType !== 'pen' && e.pointerType !== 'mouse')) return;
 		e.preventDefault();
 		const delta = startY - e.clientY;
 		const next = Math.max(0, Math.min(127, Math.round(startValue + delta)));
@@ -75,6 +75,7 @@
 		touch-action: none;
 		cursor: none;
 	}
+	@media (pointer: fine) { .knob-dial { cursor: ns-resize; } }
 	.knob-pointer {
 		position: absolute;
 		top: 4px;

@@ -28,7 +28,7 @@
 	const palette = $derived(palettes[paletteIndex]);
 
 	function runTouchAction(event: PointerEvent, action: () => void): void {
-		if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+		if (event.pointerType !== 'touch' && event.pointerType !== 'pen' && event.pointerType !== 'mouse') return;
 		event.preventDefault();
 		action();
 	}

@@ -36,8 +36,9 @@
 	let pendingEvent: PointerEvent | null = null;
 	let frame = 0;
 
-	function isTouchPointer(event: PointerEvent): boolean {
-		return event.pointerType === 'touch' || event.pointerType === 'pen';
+	function isControlPointer(event: PointerEvent): boolean {
+		// MacBook trackpads arrive through Pointer Events as a mouse pointer.
+		return event.pointerType === 'touch' || event.pointerType === 'pen' || event.pointerType === 'mouse';
 	}
 
 	function pointFor(event: PointerEvent): Point {
@@ -107,7 +108,7 @@
 	}
 
 	function start(event: PointerEvent): void {
-		if (!isTouchPointer(event) || !pad) return;
+		if (!isControlPointer(event) || !pad) return;
 		event.preventDefault();
 		onselect();
 		onstart();
@@ -119,13 +120,13 @@
 	}
 
 	function move(event: PointerEvent): void {
-		if (!active || !isTouchPointer(event)) return;
+		if (!active || !isControlPointer(event)) return;
 		event.preventDefault();
 		schedule(event);
 	}
 
 	function end(event: PointerEvent): void {
-		if (!isTouchPointer(event)) return;
+		if (!isControlPointer(event)) return;
 		pointers.delete(event.pointerId);
 		if (pendingEvent?.pointerId === event.pointerId) pendingEvent = null;
 		if (pointers.size === 0) {
@@ -138,13 +139,13 @@
 	}
 </script>
 
-<article class="effect-pad" class:selected class:active class:compact={density === 'compact'} aria-label={`${name} touch effect`}>
+<article class="effect-pad" class:selected class:active class:compact={density === 'compact'} aria-label={`${name} touch and trackpad effect`}>
 	<div
 		class="pad-surface"
 		class:active
 		style={`--touch-x:${touch.x}%; --touch-y:${touch.y}%; --pressure:${touch.pressure}`}
 		role="group"
-		aria-label={`${name}. Touch and move to control this effect`}
+		aria-label={`${name}. Touch or drag on the trackpad to control this effect`}
 		bind:this={pad}
 		onpointerdown={start}
 		onpointermove={move}
@@ -250,4 +251,5 @@
 	.effect-pad.compact .pad-values span { gap: 1px; font-size: 0.4rem; }
 	.effect-pad.compact .pad-values small { font-size: 0.3rem; }
 	@media (prefers-reduced-motion: reduce) { .pad-surface { animation: none; } }
+	@media (pointer: fine) { .pad-surface { cursor: crosshair; } }
 </style>
