@@ -77,13 +77,19 @@
 		host.appendChild(renderer.domElement);
 		renderer.domElement.setAttribute('aria-hidden', 'true');
 		scene.fog = new THREE.FogExp2(palette.background, 0.055);
-		scene.add(new THREE.HemisphereLight('#d7ffcf', '#13251b', 1.15));
+		scene.add(new THREE.HemisphereLight('#fff8ef', '#4b4054', 1.25));
+		const keyLight = new THREE.PointLight(palette.core, 2.8, 9, 2);
+		keyLight.position.set(2.2, 2.5, 3.8);
+		scene.add(keyLight);
+		const rimLight = new THREE.PointLight(palette.hot, 1.7, 8, 2);
+		rimLight.position.set(-2.4, -1.2, 2.6);
+		scene.add(rimLight);
 
 		const stage = new THREE.Group();
 		stage.rotation.x = -0.22;
 		scene.add(stage);
 
-		const coreMaterial = new THREE.MeshStandardMaterial({ color: palette.core, emissive: palette.core, emissiveIntensity: 0.32, roughness: 0.86, metalness: 0.02, flatShading: true, transparent: true, opacity: 0.94 });
+		const coreMaterial = new THREE.MeshPhysicalMaterial({ color: palette.core, emissive: palette.core, emissiveIntensity: 0.42, roughness: 0.24, metalness: 0.12, clearcoat: 0.92, clearcoatRoughness: 0.12, iridescence: 0.28, flatShading: true, transparent: true, opacity: 0.94 });
 		const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 2), coreMaterial);
 		stage.add(core);
 		const bloomMaterial = new THREE.MeshBasicMaterial({ color: palette.core, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending });
@@ -135,6 +141,30 @@
 		const particles = new THREE.Points(particleGeometry, particleMaterial);
 		stage.add(particles);
 
+		const smokeCount = 180;
+		const smokePositions = new Float32Array(smokeCount * 3);
+		const smokeBase = new Float32Array(smokeCount * 3);
+		const smokePhase = new Float32Array(smokeCount);
+		const smokeDrift = new Float32Array(smokeCount);
+		for (let index = 0; index < smokeCount; index += 1) {
+			const angle = index * 2.618;
+			const radius = 0.78 + (index % 11) * 0.105;
+			const offset = index * 3;
+			smokeBase[offset] = Math.cos(angle) * radius;
+			smokeBase[offset + 1] = -1.25 + (index % 23) * 0.11;
+			smokeBase[offset + 2] = Math.sin(angle) * radius * 0.7;
+			smokePhase[index] = (index * 0.91) % (Math.PI * 2);
+			smokeDrift[index] = 0.05 + (index % 7) * 0.018;
+			smokePositions[offset] = smokeBase[offset];
+			smokePositions[offset + 1] = smokeBase[offset + 1];
+			smokePositions[offset + 2] = smokeBase[offset + 2];
+		}
+		const smokeGeometry = new THREE.BufferGeometry();
+		smokeGeometry.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3));
+		const smokeMaterial = new THREE.PointsMaterial({ color: palette.hot, size: 0.055, sizeAttenuation: true, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false });
+		const smoke = new THREE.Points(smokeGeometry, smokeMaterial);
+		stage.add(smoke);
+
 		const frequencyData = new Uint8Array(128);
 		let frame = 0;
 		let disposed = false;
@@ -167,10 +197,19 @@
 			coreMaterial.color.set(palette.core);
 			coreMaterial.emissive.set(palette.core);
 			coreMaterial.emissiveIntensity = 0.24 + high * 1.1;
+			keyLight.color.set(palette.core);
+			keyLight.intensity = 2.2 + high * 3.6;
+			keyLight.position.x = Math.sin(time * 0.00028) * 2.4;
+			keyLight.position.y = 2.1 + Math.cos(time * 0.00019) * 0.8;
+			rimLight.color.set(palette.hot);
+			rimLight.intensity = 1.2 + mid * 2.2;
+			rimLight.position.x = Math.cos(time * 0.00021) * 2.6;
+			rimLight.position.y = -1.2 + Math.sin(time * 0.00017) * 0.7;
 			bloomMaterial.color.set(palette.core);
 			ringMaterial.color.set(palette.hot);
 			rootMaterial.color.set(palette.cool);
 			particleMaterial.color.set(palette.cool);
+			smokeMaterial.color.set(palette.hot);
 			const pulse = 1 + low * 1.35;
 			core.scale.setScalar(pulse);
 			bloom.scale.setScalar(1.1 + low * 0.9);
@@ -191,6 +230,17 @@
 			}
 			particleGeometry.attributes.position.needsUpdate = true;
 			particleMaterial.size = 0.035 + high * 0.1;
+			for (let index = 0; index < smokeCount; index += 1) {
+				const offset = index * 3;
+				const phase = smokePhase[index];
+				const drift = smokeDrift[index] * (1 + low * 0.75);
+				smokePositions[offset] = smokeBase[offset] + Math.sin(time * 0.0002 + phase) * drift;
+				smokePositions[offset + 1] = smokeBase[offset + 1] + Math.sin(time * 0.00016 + phase) * drift * 2.4 + low * 0.16;
+				smokePositions[offset + 2] = smokeBase[offset + 2] + Math.cos(time * 0.00018 + phase) * drift;
+			}
+			smokeGeometry.attributes.position.needsUpdate = true;
+			smokeMaterial.size = 0.042 + mid * 0.065;
+			smokeMaterial.opacity = 0.28 + high * 0.24;
 			stage.rotation.z = Math.sin(time * 0.00012) * 0.05 + mid * 0.08;
 			renderer.render(scene, camera);
 		}
@@ -213,6 +263,8 @@
 			rootMaterial.dispose();
 			particleGeometry.dispose();
 			particleMaterial.dispose();
+			smokeGeometry.dispose();
+			smokeMaterial.dispose();
 			renderer.dispose();
 			audioStream?.getTracks().forEach((track) => track.stop());
 		};
@@ -222,7 +274,7 @@
 <section class="visual-panel" aria-label="Frequency reactive 3D visualizer">
 	<div class="visual-header">
 		<div>
-			<p class="visual-kicker">WET PAINT SPECTRUM</p>
+			<p class="visual-kicker">PIXEL SMOKE · RAYTRACE LIGHT</p>
 			<strong>{palette.name}</strong>
 		</div>
 		<div class="visual-actions">
