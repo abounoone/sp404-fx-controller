@@ -54,8 +54,8 @@
 		align-items: center;
 		gap: 16px;
 		padding: 18px 22px 14px;
-		background: rgba(25, 16, 15, 0.94);
-		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		background: rgba(5, 25, 20, 0.91);
+		border-bottom: 1px solid rgba(167, 243, 193, 0.12);
 		position: sticky;
 		top: 0;
 		z-index: 10;
@@ -91,9 +91,9 @@
 		background: rgba(255, 255, 255, 0.08);
 		border-color: rgba(255, 255, 255, 0.18);
 	}
-	nav button.active.bus12 { box-shadow: inset 0 -2px #f4ca28; }
-	nav button.active.bus34 { box-shadow: inset 0 -2px #62d936; }
-	nav button.active.input { box-shadow: inset 0 -2px #68b7ff; }
+	nav button.active.bus12 { box-shadow: inset 0 -2px #e8c66a; }
+	nav button.active.bus34 { box-shadow: inset 0 -2px #8de6a8; }
+	nav button.active.input { box-shadow: inset 0 -2px #72d9d0; }
 	.tab-led {
 		width: 7px;
 		height: 7px;
@@ -101,9 +101,9 @@
 		background: #5e4d48;
 		box-shadow: 0 0 0 3px rgba(255,255,255,0.03);
 	}
-	.active.bus12 .tab-led { background: #f4ca28; box-shadow: 0 0 12px rgba(244, 202, 40, 0.7); }
-	.active.bus34 .tab-led { background: #62d936; box-shadow: 0 0 12px rgba(98, 217, 54, 0.7); }
-	.active.input .tab-led { background: #68b7ff; box-shadow: 0 0 12px rgba(104, 183, 255, 0.7); }
+	.active.bus12 .tab-led { background: #e8c66a; box-shadow: 0 0 12px rgba(232, 198, 106, 0.7); }
+	.active.bus34 .tab-led { background: #8de6a8; box-shadow: 0 0 12px rgba(141, 230, 168, 0.7); }
+	.active.input .tab-led { background: #72d9d0; box-shadow: 0 0 12px rgba(114, 217, 208, 0.7); }
 	.actions {
 		display: flex;
 		gap: 10px;
@@ -125,7 +125,7 @@
 	}
 	.warning-dot { width: 6px; height: 6px; border-radius: 50%; background: #ff7164; }
 	.mode-toggle {
-		background: #806f75;
+		background: linear-gradient(135deg, #315c4d, #214337);
 		color: #fff8f4;
 		border: 1px solid rgba(255,255,255,0.15);
 		border-radius: 18px;
@@ -134,7 +134,7 @@
 		letter-spacing: 0.03em;
 		box-shadow: inset 0 1px rgba(255,255,255,0.2);
 	}
-	.mode-toggle:hover { background: #97838b; }
+	.mode-toggle:hover { background: #3e735e; }
 	.settings {
 		background: none;
 		border: none;

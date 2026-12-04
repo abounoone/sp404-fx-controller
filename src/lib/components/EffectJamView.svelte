@@ -105,9 +105,9 @@
 
 <style>
 	.jam-view {
-		--accent: #f4ca28;
-		--accent-soft: rgba(244, 202, 40, 0.18);
-		--pad-fill: rgba(115, 77, 29, 0.46);
+		--accent: #e8c66a;
+		--accent-soft: rgba(232, 198, 106, 0.18);
+		--pad-fill: rgba(91, 75, 38, 0.44);
 		max-width: 1120px;
 		margin: 0 auto;
 		min-height: calc(100dvh - 82px);
@@ -117,8 +117,8 @@
 		padding: 28px 24px 44px;
 		box-sizing: border-box;
 	}
-	.jam-view.bus34 { --accent: #62d936; --accent-soft: rgba(98, 217, 54, 0.17); --pad-fill: rgba(37, 89, 32, 0.48); }
-	.jam-view.input { --accent: #68b7ff; --accent-soft: rgba(104, 183, 255, 0.17); --pad-fill: rgba(31, 76, 110, 0.48); }
+	.jam-view.bus34 { --accent: #8de6a8; --accent-soft: rgba(141, 230, 168, 0.17); --pad-fill: rgba(28, 91, 63, 0.48); }
+	.jam-view.input { --accent: #72d9d0; --accent-soft: rgba(114, 217, 208, 0.17); --pad-fill: rgba(25, 83, 82, 0.48); }
 	.jam-heading {
 		display: flex;
 		align-items: flex-end;
@@ -165,8 +165,8 @@
 	}
 	.readout-dot.on, .switch-led { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 	.performance-panel, .control-panel, .catalog-panel {
-		background: rgba(48, 28, 25, 0.74);
-		border: 1px solid rgba(255, 234, 224, 0.12);
+		background: linear-gradient(145deg, rgba(20, 58, 46, 0.72), rgba(7, 28, 23, 0.82));
+		border: 1px solid rgba(167, 243, 193, 0.13);
 		border-radius: 18px;
 		padding: 14px;
 		box-shadow: 0 18px 50px rgba(0,0,0,0.13);
@@ -203,7 +203,7 @@
 	.efx-switch .switch-led { box-shadow: none; }
 	.efx-switch.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 	.control-panel { background: rgba(34, 24, 22, 0.92); }
-	.catalog-panel { background: rgba(37, 24, 22, 0.6); }
+	.catalog-panel { background: linear-gradient(145deg, rgba(12, 49, 39, 0.66), rgba(6, 25, 21, 0.72)); }
 	.effect-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));

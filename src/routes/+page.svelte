@@ -240,7 +240,7 @@
 	:global(body) {
 		margin: 0;
 		min-width: 320px;
-		background: #211513;
+		background: #071713;
 		color: #eee;
 		font-family:
 			system-ui,
@@ -248,9 +248,12 @@
 			sans-serif;
 	}
 	:global(button), :global(input) { font: inherit; }
-	:global(::selection) { background: #f4ca28; color: #261b12; }
+	:global(::selection) { background: #a7f3c1; color: #071713; }
 	.app-surface {
-		background: radial-gradient(circle at 50% -20%, rgba(147, 80, 46, 0.17), transparent 42%);
+		background:
+			radial-gradient(circle at 15% 0%, rgba(91, 220, 159, 0.14), transparent 31%),
+			radial-gradient(circle at 85% 12%, rgba(67, 190, 208, 0.11), transparent 28%),
+			linear-gradient(180deg, #0b211b 0%, #071713 72%);
 	}
 	@media (max-width: 900px) and (orientation: landscape) {
 		:global(body) { overflow-x: hidden; }
@@ -273,7 +276,7 @@
 		position: fixed;
 		bottom: 16px;
 		right: 16px;
-		background: #333;
+		background: rgba(15, 48, 38, 0.92);
 		color: #fff;
 		border: none;
 		border-radius: 24px;
@@ -284,9 +287,9 @@
 		position: fixed;
 		bottom: 16px;
 		left: 16px;
-		background: rgba(51, 35, 31, 0.94);
-		color: #f4ca28;
-		border: 1px solid rgba(244, 202, 40, 0.45);
+		background: rgba(13, 49, 39, 0.94);
+		color: #a7f3c1;
+		border: 1px solid rgba(167, 243, 193, 0.45);
 		border-radius: 24px;
 		padding: 10px 18px;
 		z-index: 15;

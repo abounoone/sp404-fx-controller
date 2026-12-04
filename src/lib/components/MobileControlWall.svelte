@@ -88,16 +88,16 @@
 <style>
 	.control-wall { display: none; }
 	@media (max-width: 900px) and (orientation: landscape) {
-		.control-wall { display: block; min-height: calc(100dvh - 48px); padding: 6px; box-sizing: border-box; background: #211513; }
+		.control-wall { display: block; min-height: calc(100dvh - 48px); padding: 6px; box-sizing: border-box; background: radial-gradient(circle at 50% -20%, rgba(110, 235, 169, 0.13), transparent 46%), #071713; }
 		.wall-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 5px; color: #947f78; font: 700 0.48rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
 		.wall-heading p { margin: 0 0 3px; color: #f1dfd7; font-size: 0.56rem; }
 		.wall-heading strong { color: #806b64; font-size: 0.4rem; }
 		.wall-heading > span { color: #735f59; white-space: nowrap; }
 		.wall-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 		.bus-column { min-width: 0; padding: 4px; border: 1px solid rgba(255,255,255,0.1); border-radius: 9px; background: rgba(48, 28, 25, 0.78); }
-		.bus-column.bus12 { --accent: #f4ca28; --accent-soft: rgba(244, 202, 40, 0.18); }
-		.bus-column.bus34 { --accent: #62d936; --accent-soft: rgba(98, 217, 54, 0.17); background: rgba(27, 62, 28, 0.72); }
-		.bus-column.input { --accent: #68b7ff; --accent-soft: rgba(104, 183, 255, 0.17); background: rgba(26, 49, 69, 0.72); }
+		.bus-column.bus12 { --accent: #e8c66a; --accent-soft: rgba(232, 198, 106, 0.18); --pad-fill: rgba(91, 75, 38, 0.44); }
+		.bus-column.bus34 { --accent: #8de6a8; --accent-soft: rgba(141, 230, 168, 0.17); --pad-fill: rgba(28, 91, 63, 0.48); background: rgba(16, 70, 50, 0.72); }
+		.bus-column.input { --accent: #72d9d0; --accent-soft: rgba(114, 217, 208, 0.17); --pad-fill: rgba(25, 83, 82, 0.48); background: rgba(16, 64, 65, 0.72); }
 		.bus-column.current { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-soft); }
 		.bus-heading { display: flex; align-items: center; gap: 4px; width: 100%; margin: 0 0 4px; padding: 4px 3px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.1); background: transparent; color: #e7d8d1; font: 800 0.56rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; }
 		.bus-heading small { margin-left: auto; color: #806b64; font-size: 0.4rem; }

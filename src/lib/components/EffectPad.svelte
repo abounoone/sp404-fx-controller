@@ -175,9 +175,10 @@
 		padding: 12px;
 		box-sizing: border-box;
 		border: 1px solid rgba(255,255,255,0.11);
-		border-radius: 13px;
+		border-radius: 15px 11px 16px 10px;
 		background:
-			radial-gradient(circle at var(--touch-x) var(--touch-y), var(--accent-soft), transparent 34%),
+			radial-gradient(circle at var(--touch-x) var(--touch-y), rgba(214, 255, 222, 0.16), transparent 22%),
+			radial-gradient(ellipse at 18% 120%, var(--accent-soft), transparent 58%),
 			var(--pad-fill, rgba(115, 77, 29, 0.46));
 		color: #e7d29a;
 		touch-action: none;
@@ -193,9 +194,9 @@
 	.pad-grid {
 		position: absolute;
 		inset: 0;
-		background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
-		background-size: 25% 25%;
-		mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+		background-image: radial-gradient(circle, rgba(214,255,222,0.11) 1px, transparent 1px);
+		background-size: 17px 17px;
+		mask-image: radial-gradient(ellipse at center, black 12%, transparent 78%);
 	}
 	.pad-number, .pad-axes, .pad-live, .pad-values {
 		font: 700 0.55rem/1 'SFMono-Regular', Consolas, monospace;
