@@ -175,35 +175,32 @@
 		overflow: hidden;
 		padding: 12px;
 		box-sizing: border-box;
-		border: 2px solid #241f1a;
-		border-radius: 14px 31px 19px 27px;
+		border: 1px solid rgba(255,255,255,0.6);
+		border-radius: 28px;
 		background:
 			radial-gradient(circle at var(--touch-x) var(--touch-y), rgba(255,255,255,0.52), transparent 15%),
 			radial-gradient(ellipse at 18% 120%, rgba(255,255,255,0.22), transparent 55%),
 			linear-gradient(115deg, rgba(255,255,255,0.25), transparent 36%),
 			var(--paint-color, #ef5a3c);
-		color: var(--paint-text, #fffaf0);
+		color: var(--paint-text, #fffaf7);
 		touch-action: none;
 		user-select: none;
 		-webkit-user-select: none;
 		cursor: none;
-		animation: paint-float 6s ease-in-out infinite alternate;
-		transform: rotate(var(--paint-angle, 0deg));
-		transition: transform 120ms ease, box-shadow 150ms ease, border-radius 320ms ease;
+		animation: paint-float 7s ease-in-out infinite alternate;
+		transition: transform 180ms ease, box-shadow 180ms ease, border-radius 320ms ease;
 	}
 	.pad-surface::before, .pad-surface::after { position: absolute; content: ''; pointer-events: none; }
 	.pad-surface::before {
-		inset: -18px;
-		background: radial-gradient(circle at 18% 20%, rgba(36,31,26,0.2) 0 2px, transparent 3px), radial-gradient(circle at 80% 75%, rgba(36,31,26,0.18) 0 1px, transparent 2px);
-		background-size: 43px 37px, 29px 31px;
-		mix-blend-mode: multiply;
-		opacity: 0.6;
-		transform: rotate(-8deg);
+		inset: 0;
+		background: radial-gradient(circle at 20% 18%, rgba(255,255,255,0.34), transparent 25%), radial-gradient(circle at 82% 78%, rgba(255,255,255,0.16), transparent 30%);
+		mix-blend-mode: screen;
+		opacity: 0.8;
 	}
-	.pad-surface::after { left: -12%; top: 35%; width: 125%; height: 18%; background: rgba(255,255,255,0.16); filter: blur(7px); transform: rotate(-9deg); }
-	.pad-surface:hover, .pad-surface.active { box-shadow: 5px 7px 0 #241f1a, 0 0 calc(18px + var(--pressure) * 22px) color-mix(in srgb, var(--paint-color) 60%, transparent); border-radius: 29px 13px 31px 17px; }
-	.pad-surface:active { transform: rotate(var(--paint-angle, 0deg)) scale(0.97); }
-	.effect-pad.selected .pad-surface { box-shadow: 5px 7px 0 #241f1a; }
+	.pad-surface::after { left: 8%; top: 18%; width: 84%; height: 28%; background: rgba(255,255,255,0.19); filter: blur(13px); transform: rotate(-5deg); }
+	.pad-surface:hover, .pad-surface.active { box-shadow: 0 16px 34px color-mix(in srgb, var(--paint-color) 34%, transparent), inset 0 1px rgba(255,255,255,0.42); border-radius: 34px; transform: translateY(-2px); }
+	.pad-surface:active { transform: scale(0.985); }
+	.effect-pad.selected .pad-surface { box-shadow: 0 10px 24px color-mix(in srgb, var(--paint-color) 24%, transparent), inset 0 0 0 2px rgba(255,255,255,0.55); }
 	.pad-grid { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.26) 1px, transparent 1px); background-size: 13px 13px; mix-blend-mode: soft-light; opacity: 0.55; transform: rotate(-4deg) scale(1.08); }
 	.pad-number, .pad-axes, .pad-live, .pad-values { font: 800 0.55rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 	.pad-number, .pad-axes, .pad-live, .pad-surface strong { position: relative; z-index: 1; }
@@ -211,23 +208,23 @@
 	.pad-surface strong { display: block; max-width: 90%; margin-top: 21px; color: inherit; font-size: 0.86rem; text-shadow: 1px 1px 0 rgba(36,31,26,0.2); }
 	.pad-axes { position: absolute; left: 12px; bottom: 12px; opacity: 0.82; }
 	.pad-live { position: absolute; right: 12px; top: 12px; color: inherit; opacity: 0.88; }
-	.pad-orb { position: absolute; left: var(--touch-x); top: var(--touch-y); width: 28px; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-12deg); border: 2px solid currentColor; border-radius: 48% 52% 43% 57%; background: rgba(255,255,255,0.2); box-shadow: 3px 3px 0 rgba(36,31,26,0.34), 0 0 calc(8px + var(--pressure) * 12px) rgba(255,255,255,0.7); transition: left 70ms linear, top 70ms linear, width 100ms ease; }
+	.pad-orb { position: absolute; left: var(--touch-x); top: var(--touch-y); width: 28px; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,0.8); border-radius: 50%; background: rgba(255,255,255,0.2); box-shadow: 0 0 calc(10px + var(--pressure) * 16px) rgba(255,255,255,0.8); transition: left 70ms linear, top 70ms linear, width 100ms ease; }
 	.pad-surface.active .pad-orb { width: calc(28px + var(--pressure) * 18px); }
-	.pad-orb span { position: absolute; inset: 7px; border: 2px solid currentColor; border-radius: 50%; }
-	.pad-values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; padding-inline: 3px; color: #5d4c40; }
+	.pad-orb span { position: absolute; inset: 7px; border: 1px solid rgba(255,255,255,0.72); border-radius: 50%; }
+	.pad-values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; padding-inline: 3px; color: #756a63; }
 	.pad-values span { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow: hidden; font-size: 0.62rem; text-align: center; }
-	.pad-values small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #806d5d; font-size: 0.42rem; }
-	.effect-pad.selected .pad-values { color: #241f1a; }
+	.pad-values small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a0968f; font-size: 0.42rem; }
+	.effect-pad.selected .pad-values { color: #514741; }
 	:global(.bus12) .effect-pad:nth-child(4n + 2) .pad-surface { --paint-color: #f3c342; --paint-text: #241f1a; }
 	:global(.bus12) .effect-pad:nth-child(4n + 3) .pad-surface { --paint-color: #2f78c4; }
 	:global(.bus34) .effect-pad:nth-child(4n + 1) .pad-surface { --paint-color: #79b94b; }
 	:global(.bus34) .effect-pad:nth-child(4n + 2) .pad-surface { --paint-color: #e9583d; }
 	:global(.input) .effect-pad:nth-child(4n + 1) .pad-surface { --paint-color: #58b9c9; }
 	:global(.input) .effect-pad:nth-child(4n + 2) .pad-surface { --paint-color: #e68a32; }
-	@keyframes paint-float { from { transform: rotate(var(--paint-angle, 0deg)) translateY(0); } to { transform: rotate(calc(var(--paint-angle, 0deg) + 1deg)) translateY(-2px); } }
+	@keyframes paint-float { from { transform: translateY(0) scale(0.998); } to { transform: translateY(-2px) scale(1.004); } }
 	@media (max-width: 700px) {
 		.effect-pad { gap: 2px; }
-		.pad-surface { min-height: 76px; height: 76px; padding: 7px; border-radius: 10px 17px 8px 14px; }
+		.pad-surface { min-height: 76px; height: 76px; padding: 7px; border-radius: 20px; }
 		.pad-surface strong { max-width: 100%; margin-top: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.62rem; }
 		.pad-number, .pad-axes, .pad-live { font-size: 0.42rem; }
 		.pad-axes { left: 7px; bottom: 7px; }
@@ -239,7 +236,7 @@
 		.pad-values small { font-size: 0.32rem; }
 	}
 	.effect-pad.compact { gap: 2px; }
-	.effect-pad.compact .pad-surface { min-height: 64px; height: 64px; padding: 6px; border-radius: 9px 15px 8px 13px; animation: none; }
+	.effect-pad.compact .pad-surface { min-height: 64px; height: 64px; padding: 6px; border-radius: 18px; animation: none; }
 	.effect-pad.compact.active .pad-surface { animation: paint-float 2.8s ease-in-out infinite alternate; }
 	.effect-pad.compact .pad-surface strong { max-width: 100%; margin-top: 9px; font-size: 0.62rem; }
 	.effect-pad.compact .pad-number, .effect-pad.compact .pad-axes, .effect-pad.compact .pad-live { font-size: 0.36rem; }

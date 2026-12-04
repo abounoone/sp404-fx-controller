@@ -115,10 +115,10 @@
 		gap: 18px;
 		padding: 28px 24px 44px;
 		box-sizing: border-box;
-		background: radial-gradient(circle at 5% 18%, rgba(240,79,47,0.12), transparent 22%);
+		background: radial-gradient(circle at 4% 12%, rgba(239,108,89,0.1), transparent 25%);
 	}
-	.jam-view.bus34 { --accent: #2f7d32; --accent-soft: rgba(47, 125, 50, 0.16); background: radial-gradient(circle at 5% 18%, rgba(47,125,50,0.12), transparent 22%); }
-	.jam-view.input { --accent: #147d92; --accent-soft: rgba(20, 125, 146, 0.16); background: radial-gradient(circle at 5% 18%, rgba(20,125,146,0.12), transparent 22%); }
+	.jam-view.bus34 { --accent: #4e9d51; --accent-soft: rgba(78,157,81,0.14); background: radial-gradient(circle at 4% 12%, rgba(78,157,81,0.1), transparent 25%); }
+	.jam-view.input { --accent: #3d9caf; --accent-soft: rgba(61,156,175,0.14); background: radial-gradient(circle at 4% 12%, rgba(61,156,175,0.1), transparent 25%); }
 	.jam-heading {
 		display: flex;
 		align-items: flex-end;
@@ -150,9 +150,10 @@
 		align-items: center;
 		gap: 8px;
 		padding: 9px 12px;
-		border: 2px solid #241f1a;
-		border-radius: 8px 17px 7px 13px;
-		color: #5d4c40;
+		border: 1px solid rgba(74,65,59,0.14);
+		border-radius: 999px;
+		color: #756a63;
+		background: rgba(255,255,255,0.48);
 		font-size: 0.62rem;
 		font-weight: 700;
 		white-space: nowrap;
@@ -162,7 +163,7 @@
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
-		background: #b6a797;
+		background: #c5bdb6;
 	}
 	.readout-dot.on, .switch-led { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 	.performance-panel, .control-panel, .catalog-panel {
@@ -177,11 +178,11 @@
 		justify-content: space-between;
 		gap: 12px;
 		margin: 0 2px 12px;
-		color: #806d5d;
+		color: #8a817a;
 		font-size: 0.62rem;
 		font-weight: 800;
 	}
-	.panel-label span:last-child { color: #a18d7a; }
+	.panel-label span:last-child { color: #aaa09a; }
 	.quick-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -193,17 +194,17 @@
 		gap: 8px;
 		margin-top: 12px;
 		padding: 10px 14px;
-		border-radius: 12px;
-		border: 2px solid #241f1a;
-		background: #f6efe3;
-		color: #806d5d;
+		border-radius: 999px;
+		border: 1px solid rgba(74,65,59,0.14);
+		background: rgba(255,255,255,0.68);
+		color: #756a63;
 		font: 800 0.7rem/1 'SFMono-Regular', Consolas, monospace;
 		letter-spacing: 0.08em;
-		box-shadow: 3px 4px 0 rgba(36,31,26,0.16);
+		box-shadow: 0 7px 18px rgba(62,49,42,0.1);
 		transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 	}
 	.efx-switch .switch-led { box-shadow: none; }
-	.efx-switch.on { color: #fffaf0; border-color: #241f1a; background: var(--accent); }
+	.efx-switch.on { color: #fffaf7; border-color: transparent; background: var(--accent); box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 28%, transparent); }
 	.control-panel { background: transparent; }
 	.catalog-panel { background: transparent; }
 	.effect-grid {
