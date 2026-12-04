@@ -7,6 +7,11 @@
 	let { values }: { values: CtrlValues } = $props();
 
 	type Palette = { name: string; core: string; hot: string; cool: string; background: string };
+	type XRMode = 'immersive-vr' | 'immersive-ar';
+	type XRApi = {
+		isSessionSupported: (mode: XRMode) => Promise<boolean>;
+		requestSession: (mode: XRMode, options?: Record<string, unknown>) => Promise<unknown>;
+	};
 
 	const palettes: Palette[] = [
 		{ name: 'VERMILION STUDY', core: '#ef5a3c', hot: '#f3c342', cool: '#2f78c4', background: '#f4e8d5' },
@@ -24,6 +29,9 @@
 	let audioContext: AudioContext | null = null;
 	let audioStream: MediaStream | null = null;
 	let audioSource: MediaStreamAudioSourceNode | null = null;
+	let xrSupport = $state({ vr: false, ar: false });
+	let xrError = $state<string | null>(null);
+	let enterXR = $state<((mode: XRMode) => Promise<void>) | null>(null);
 
 	const palette = $derived(palettes[paletteIndex]);
 
@@ -67,13 +75,17 @@
 		}
 	}
 
+	function requestXR(mode: XRMode): void {
+		void enterXR?.(mode);
+	}
+
 	onMount(() => {
 		if (!host) return;
 		const scene = new THREE.Scene();
 		const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
 		camera.position.z = 8;
 		const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 		host.appendChild(renderer.domElement);
 		renderer.domElement.setAttribute('aria-hidden', 'true');
 		scene.fog = new THREE.FogExp2(palette.background, 0.055);
@@ -84,6 +96,7 @@
 		const rimLight = new THREE.PointLight(palette.hot, 1.7, 8, 2);
 		rimLight.position.set(-2.4, -1.2, 2.6);
 		scene.add(rimLight);
+		const webxr = (navigator as Navigator & { xr?: XRApi }).xr;
 
 		const stage = new THREE.Group();
 		stage.rotation.x = -0.22;
@@ -117,7 +130,7 @@
 			rootGroup.add(new THREE.Mesh(rootGeometry, rootMaterial));
 		}
 
-		const particleCount = 300;
+		const particleCount = 140;
 		const particlePositions = new Float32Array(particleCount * 3);
 		const particleBase = new Float32Array(particleCount * 3);
 		const particlePhase = new Float32Array(particleCount);
@@ -137,36 +150,24 @@
 		}
 		const particleGeometry = new THREE.BufferGeometry();
 		particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-		const particleMaterial = new THREE.PointsMaterial({ color: palette.cool, size: 0.045, transparent: true, opacity: 0.72 });
+		const particleMaterial = new THREE.PointsMaterial({ color: palette.cool, size: 0.03, transparent: true, opacity: 0.42 });
 		const particles = new THREE.Points(particleGeometry, particleMaterial);
 		stage.add(particles);
 
-		const smokeCount = 180;
-		const smokePositions = new Float32Array(smokeCount * 3);
-		const smokeBase = new Float32Array(smokeCount * 3);
-		const smokePhase = new Float32Array(smokeCount);
-		const smokeDrift = new Float32Array(smokeCount);
-		for (let index = 0; index < smokeCount; index += 1) {
-			const angle = index * 2.618;
-			const radius = 0.78 + (index % 11) * 0.105;
-			const offset = index * 3;
-			smokeBase[offset] = Math.cos(angle) * radius;
-			smokeBase[offset + 1] = -1.25 + (index % 23) * 0.11;
-			smokeBase[offset + 2] = Math.sin(angle) * radius * 0.7;
-			smokePhase[index] = (index * 0.91) % (Math.PI * 2);
-			smokeDrift[index] = 0.05 + (index % 7) * 0.018;
-			smokePositions[offset] = smokeBase[offset];
-			smokePositions[offset + 1] = smokeBase[offset + 1];
-			smokePositions[offset + 2] = smokeBase[offset + 2];
-		}
-		const smokeGeometry = new THREE.BufferGeometry();
-		smokeGeometry.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3));
-		const smokeMaterial = new THREE.PointsMaterial({ color: palette.hot, size: 0.055, sizeAttenuation: true, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false });
-		const smoke = new THREE.Points(smokeGeometry, smokeMaterial);
-		stage.add(smoke);
+		const mistGroup = new THREE.Group();
+		stage.add(mistGroup);
+		const mistGeometry = new THREE.SphereGeometry(0.26, 18, 12);
+		const mistMaterial = new THREE.MeshBasicMaterial({ color: palette.hot, transparent: true, opacity: 0.06, blending: THREE.AdditiveBlending, depthWrite: false });
+		const mistBlobs = Array.from({ length: 14 }, (_, index) => {
+			const mesh = new THREE.Mesh(mistGeometry, mistMaterial);
+			const phase = index * 0.73;
+			const radius = 0.85 + (index % 5) * 0.18;
+			mesh.position.set(Math.cos(phase) * radius, -0.65 + (index % 4) * 0.35, Math.sin(phase) * radius * 0.62);
+			mistGroup.add(mesh);
+			return { mesh, phase, radius, speed: 0.00008 + (index % 4) * 0.000018 };
+		});
 
 		const frequencyData = new Uint8Array(128);
-		let frame = 0;
 		let disposed = false;
 
 		function resize(): void {
@@ -180,7 +181,6 @@
 
 		function animate(time: number): void {
 			if (disposed) return;
-			frame = requestAnimationFrame(animate);
 			resize();
 			const measured = analyser
 				? (analyser.getByteFrequencyData(frequencyData), readFrequencyBands(frequencyData))
@@ -209,7 +209,7 @@
 			ringMaterial.color.set(palette.hot);
 			rootMaterial.color.set(palette.cool);
 			particleMaterial.color.set(palette.cool);
-			smokeMaterial.color.set(palette.hot);
+			mistMaterial.color.set(palette.hot);
 			const pulse = 1 + low * 1.35;
 			core.scale.setScalar(pulse);
 			bloom.scale.setScalar(1.1 + low * 0.9);
@@ -229,29 +229,46 @@
 				particlePositions[offset + 2] = particleBase[offset + 2] + Math.sin(time * 0.00012 + phase) * drift;
 			}
 			particleGeometry.attributes.position.needsUpdate = true;
-			particleMaterial.size = 0.035 + high * 0.1;
-			for (let index = 0; index < smokeCount; index += 1) {
-				const offset = index * 3;
-				const phase = smokePhase[index];
-				const drift = smokeDrift[index] * (1 + low * 0.75);
-				smokePositions[offset] = smokeBase[offset] + Math.sin(time * 0.0002 + phase) * drift;
-				smokePositions[offset + 1] = smokeBase[offset + 1] + Math.sin(time * 0.00016 + phase) * drift * 2.4 + low * 0.16;
-				smokePositions[offset + 2] = smokeBase[offset + 2] + Math.cos(time * 0.00018 + phase) * drift;
-			}
-			smokeGeometry.attributes.position.needsUpdate = true;
-			smokeMaterial.size = 0.042 + mid * 0.065;
-			smokeMaterial.opacity = 0.28 + high * 0.24;
+			particleMaterial.size = 0.022 + high * 0.055;
+			mistMaterial.opacity = 0.035 + mid * 0.06;
+			mistBlobs.forEach(({ mesh, phase, radius, speed }) => {
+				const wave = time * speed + phase;
+				mesh.position.x = Math.cos(wave) * radius;
+				mesh.position.y = -0.7 + Math.sin(wave * 0.8) * 0.55 + low * 0.18;
+				mesh.position.z = Math.sin(wave) * radius * 0.62;
+				mesh.scale.setScalar(0.72 + Math.sin(wave * 1.4) * 0.14 + mid * 0.45);
+			});
+			mistGroup.rotation.y = time * 0.00004 + high * 0.12;
 			stage.rotation.z = Math.sin(time * 0.00012) * 0.05 + mid * 0.08;
 			renderer.render(scene, camera);
 		}
 
 		resize();
-		frame = requestAnimationFrame(animate);
+		renderer.setAnimationLoop(animate);
 		window.addEventListener('resize', resize);
+
+		if (webxr) {
+			Promise.allSettled([webxr.isSessionSupported('immersive-vr'), webxr.isSessionSupported('immersive-ar')]).then(([vr, ar]) => {
+				xrSupport = {
+					vr: vr.status === 'fulfilled' && vr.value,
+					ar: ar.status === 'fulfilled' && ar.value
+				};
+			});
+			enterXR = async (mode: XRMode) => {
+				try {
+					renderer.xr.enabled = true;
+					const session = await webxr.requestSession(mode, { optionalFeatures: mode === 'immersive-ar' ? ['local-floor', 'hit-test'] : ['local-floor'] });
+					await (renderer.xr as unknown as { setSession: (session: unknown) => Promise<void> }).setSession(session);
+					xrError = null;
+				} catch {
+					xrError = mode === 'immersive-ar' ? 'AR SESSION UNAVAILABLE' : 'VR SESSION UNAVAILABLE';
+				}
+			};
+		}
 
 		return () => {
 			disposed = true;
-			cancelAnimationFrame(frame);
+			renderer.setAnimationLoop(null);
 			window.removeEventListener('resize', resize);
 			core.geometry.dispose();
 			coreMaterial.dispose();
@@ -263,8 +280,8 @@
 			rootMaterial.dispose();
 			particleGeometry.dispose();
 			particleMaterial.dispose();
-			smokeGeometry.dispose();
-			smokeMaterial.dispose();
+			mistGeometry.dispose();
+			mistMaterial.dispose();
 			renderer.dispose();
 			audioStream?.getTracks().forEach((track) => track.stop());
 		};
@@ -274,7 +291,7 @@
 <section class="visual-panel" aria-label="Frequency reactive 3D visualizer">
 	<div class="visual-header">
 		<div>
-			<p class="visual-kicker">PIXEL SMOKE · RAYTRACE LIGHT</p>
+			<p class="visual-kicker">VOLUMETRIC LIGHT · WEBXR</p>
 			<strong>{palette.name}</strong>
 		</div>
 		<div class="visual-actions">
@@ -282,6 +299,12 @@
 				{audioActive ? 'AUDIO LINKED' : 'AUDIO LINK'}
 			</button>
 			<button type="button" onpointerdown={(event) => runTouchAction(event, randomize)}>RANDOMIZE</button>
+			{#if xrSupport.vr}
+				<button type="button" class="xr-action" onpointerdown={(event) => runTouchAction(event, () => requestXR('immersive-vr'))}>VR</button>
+			{/if}
+			{#if xrSupport.ar}
+				<button type="button" class="xr-action" onpointerdown={(event) => runTouchAction(event, () => requestXR('immersive-ar'))}>AR</button>
+			{/if}
 		</div>
 	</div>
 	<div class="visual-stage" bind:this={host} style={`--visual-bg:${palette.background}; --visual-accent:${palette.core}`}>
@@ -293,6 +316,7 @@
 		<div class="visual-mode">{audioActive ? 'MIC SPECTRUM' : 'CTRL SPECTRUM'}</div>
 	</div>
 	{#if audioError}<p class="visual-error" role="status">{audioError} · TAP AUDIO LINK TO RETRY</p>{/if}
+	{#if xrError}<p class="visual-error" role="status">{xrError}</p>{/if}
 </section>
 
 <style>
@@ -302,6 +326,7 @@
 	.visual-header strong { color: #514741; font: 800 0.76rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.06em; }
 	.visual-actions { display: flex; gap: 6px; }
 	.visual-actions button { min-height: 34px; padding: 7px 10px; border: 1px solid rgba(74,65,59,0.14); border-radius: 999px; background: rgba(255,255,255,0.68); color: #756a63; font: 800 0.58rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.06em; touch-action: manipulation; box-shadow: 0 6px 16px rgba(62,49,42,0.08); }
+	.visual-actions button.xr-action { color: #5141a2; border-color: rgba(81,65,162,0.2); background: rgba(137,118,226,0.12); }
 	.visual-actions button.linked, .visual-actions button:active { color: #fffaf7; border-color: transparent; background: var(--visual-accent); }
 	.visual-stage { position: relative; min-height: 250px; overflow: hidden; border: 1px solid rgba(74,65,59,0.14); border-radius: 22px; background: radial-gradient(circle at 50% 46%, var(--visual-accent), transparent 13%), radial-gradient(ellipse at 20% 100%, rgba(239, 90, 60, 0.22), transparent 42%), radial-gradient(ellipse at 85% 0%, rgba(47, 120, 196, 0.14), transparent 36%), var(--visual-bg); }
 	.visual-stage::before, .visual-stage::after { position: absolute; inset: 0; content: ''; pointer-events: none; }
