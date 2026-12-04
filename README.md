@@ -1,56 +1,47 @@
-# sv
+# SP-404 MKII FX Controller
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Live, touch-first MIDI control for the Roland SP-404 MKII — with Kaoss-style effect pads, per-effect Ctrl memory, and a frequency-reactive Three.js visual layer.
 
-## Creating a project
+## Try it
 
-If you're seeing this, you've probably already done this step. Congrats!
+**Live demo:** https://abounoone.github.io/sp404-fx-controller/
 
-```sh
-# create a new project
-npx sv create my-app
-```
+**Repository:** https://github.com/abounoone/sp404-fx-controller
 
-To recreate this project with the same configuration:
+Open the demo on a touch device, choose a Bus, press an effect pad, then move your finger inside the pad:
 
-```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --add vitest="usages:unit" --install npm .
-```
+- left/right and up/down drive the pad’s XY controls;
+- movement direction and speed drive gesture controls;
+- pressure and two-finger distance add extra control data;
+- every effect remembers its own Ctrl 1–6 values;
+- `AUDIO LINK` connects the visualizer to microphone frequency bands;
+- `RANDOMIZE` changes the visual palette and visual preset.
 
-## Adding features
+The first-run Guide explains the interaction model. Use the `Guide` button to open it again.
 
-Add features to your project with `sv add`:
+## Hardware
 
-```sh
-npx sv add
-```
+The app uses Web MIDI to send SP-404 MKII control changes. Select the MIDI output in Settings, then enable EFX. Chrome will ask for MIDI access and, when using `AUDIO LINK`, microphone access.
 
-For example, to add Tailwind CSS:
+The visualizer also works without a microphone: it falls back to the currently selected effect’s Ctrl values so the interface is testable immediately.
 
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Development
 
 ```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
-
-To create a production version of your app:
+Checks and production build:
 
 ```sh
+npm test
+npm run check
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+GitHub Pages deployment is handled by `.github/workflows/deploy.yml`. The workflow sets `BASE_PATH` from the repository name so the PWA works from the project subpath.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Status
+
+This is an experimental performance controller. Test the MIDI mapping with the hardware volume low and verify each effect before using it in a live set.

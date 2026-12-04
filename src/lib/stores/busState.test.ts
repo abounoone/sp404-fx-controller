@@ -6,7 +6,8 @@ describe('initialBusState', () => {
 		expect(initialBusState()).toEqual({
 			effectIndex: 0,
 			efxOn: false,
-			ctrl: [0, 0, 0, 0, 0, 0]
+			ctrl: [0, 0, 0, 0, 0, 0],
+			ctrlByEffect: { 0: [0, 0, 0, 0, 0, 0] }
 		});
 	});
 });
@@ -23,7 +24,7 @@ describe('initialAllBusState', () => {
 describe('BusStateStore', () => {
 	it('updateCtrl changes only the targeted channel and ctrl index', () => {
 		const store = new BusStateStore();
-		store.updateCtrl(1, 2, 64);
+		store.updateCtrl(1, 0, 2, 64);
 		expect(store.get(1).ctrl).toEqual([0, 0, 64, 0, 0, 0]);
 		expect(store.get(2).ctrl).toEqual([0, 0, 0, 0, 0, 0]);
 	});
@@ -32,6 +33,19 @@ describe('BusStateStore', () => {
 		const store = new BusStateStore();
 		store.updateEffect(3, 20);
 		expect(store.get(3).effectIndex).toBe(20);
+	});
+
+	it('keeps independent ctrl values for each effect on a channel', () => {
+		const store = new BusStateStore();
+		store.updateEffect(1, 26);
+		store.updateCtrl(1, 26, 0, 96);
+		store.updateEffect(1, 39);
+		store.updateCtrl(1, 39, 0, 24);
+		store.updateEffect(1, 26);
+
+		expect(store.get(1).ctrl).toEqual([96, 0, 0, 0, 0, 0]);
+		store.updateEffect(1, 39);
+		expect(store.get(1).ctrl).toEqual([24, 0, 0, 0, 0, 0]);
 	});
 
 	it('updateEfxOn changes the on/off flag for that channel', () => {
@@ -79,7 +93,7 @@ describe('BusStateStore', () => {
 
 		it('updateCtrl throws for an invalid channel', () => {
 			const store = new BusStateStore();
-			expect(() => store.updateCtrl(6, 0, 64)).toThrow(RangeError);
+			expect(() => store.updateCtrl(6, 0, 0, 64)).toThrow(RangeError);
 		});
 
 		it('updateEffect throws for an invalid channel (no longer silently corrupts state)', () => {
@@ -94,8 +108,8 @@ describe('BusStateStore', () => {
 
 		it('updateCtrl throws for an out-of-range ctrlIndex', () => {
 			const store = new BusStateStore();
-			expect(() => store.updateCtrl(1, 6, 64)).toThrow(RangeError);
-			expect(() => store.updateCtrl(1, -1, 64)).toThrow(RangeError);
+			expect(() => store.updateCtrl(1, 0, 6, 64)).toThrow(RangeError);
+			expect(() => store.updateCtrl(1, 0, -1, 64)).toThrow(RangeError);
 		});
 	});
 });

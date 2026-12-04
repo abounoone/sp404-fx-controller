@@ -4,6 +4,7 @@
 	import BusTabs from '#lib/components/BusTabs.svelte';
 	import EffectJamView from '#lib/components/EffectJamView.svelte';
 	import MixerView from '#lib/components/MixerView.svelte';
+	import OnboardingPanel from '#lib/components/OnboardingPanel.svelte';
 	import PresetsPanel from '#lib/components/PresetsPanel.svelte';
 	import SettingsView from '#lib/components/SettingsView.svelte';
 	import { createBusStateStore } from '#lib/stores/busState.svelte.ts';
@@ -25,6 +26,7 @@
 	let mode = $state<'jam' | 'mixer'>('jam');
 	let showPresets = $state(false);
 	let showSettings = $state(false);
+	let showOnboarding = $state(false);
 	let overrides = $state<LabelOverrides>({});
 	let presets = $state<Preset[]>([]);
 	let presetError = $state<string | null>(null);
@@ -32,6 +34,7 @@
 	let connection = $state(midi.state);
 
 	onMount(async () => {
+		showOnboarding = localStorage.getItem('sp404-onboarding-seen') !== '1';
 		overrides = loadOverrides();
 		presets = await listPresets();
 		await midi.connect();
@@ -39,14 +42,27 @@
 		outputs = midi.listOutputs();
 	});
 
+	function closeOnboarding() {
+		localStorage.setItem('sp404-onboarding-seen', '1');
+		showOnboarding = false;
+	}
+
 	function currentEffectName(channel: number) {
 		const effects = effectsForChannel(channel);
 		return effects[busState.get(channel).effectIndex] ?? 'Off';
 	}
 
 	function handleCtrlChange(ctrlIndex: number, value: number) {
-		busState.updateCtrl(activeChannel, ctrlIndex, value);
+		const effectIndex = busState.get(activeChannel).effectIndex;
+		busState.updateCtrl(activeChannel, effectIndex, ctrlIndex, value);
 		midi.send(buildControlChangeMessage(activeChannel, CTRL_CC_BY_INDEX[ctrlIndex], value));
+	}
+
+	function handlePadCtrlChange(effectIndex: number, ctrlIndex: number, value: number) {
+		busState.updateCtrl(activeChannel, effectIndex, ctrlIndex, value);
+		if (busState.get(activeChannel).effectIndex === effectIndex) {
+			midi.send(buildControlChangeMessage(activeChannel, CTRL_CC_BY_INDEX[ctrlIndex], value));
+		}
 	}
 
 	function handleSelectEffect(index: number) {
@@ -111,30 +127,33 @@
 	onopensettings={() => (showSettings = true)}
 />
 
-{#if mode === 'jam'}
-	<EffectJamView
-		channel={activeChannel}
-		state={busState.get(activeChannel)}
-		labelOverrides={overrides}
-		onselecteffect={handleSelectEffect}
-		ontoggleefx={handleToggleEfx}
-		onctrlchange={handleCtrlChange}
-	/>
-{:else}
-	<MixerView
-		channel={activeChannel}
-		state={busState.get(activeChannel)}
-		labelOverrides={overrides}
-		onselecteffect={handleSelectEffect}
-		onctrlchange={handleCtrlChange}
-	/>
-{/if}
+<main class="app-surface">
+	{#if mode === 'jam'}
+		<EffectJamView
+			channel={activeChannel}
+			state={busState.get(activeChannel)}
+			labelOverrides={overrides}
+			onselecteffect={handleSelectEffect}
+			ontoggleefx={handleToggleEfx}
+			onpadctrlchange={handlePadCtrlChange}
+		/>
+	{:else}
+		<MixerView
+			channel={activeChannel}
+			state={busState.get(activeChannel)}
+			labelOverrides={overrides}
+			onselecteffect={handleSelectEffect}
+			onctrlchange={handleCtrlChange}
+		/>
+	{/if}
+</main>
 
 {#if presetError}
 	<p class="preset-error" role="alert">{presetError}</p>
 {/if}
 
 <button class="presets-fab" onclick={() => (showPresets = true)}>Presets</button>
+<button class="guide-fab" onclick={() => (showOnboarding = true)}>Guide</button>
 
 {#if showPresets}
 	<PresetsPanel
@@ -161,15 +180,25 @@
 	/>
 {/if}
 
+{#if showOnboarding}
+	<OnboardingPanel onclose={closeOnboarding} />
+{/if}
+
 <style>
 	:global(body) {
 		margin: 0;
-		background: #0c0c0c;
+		min-width: 320px;
+		background: #211513;
 		color: #eee;
 		font-family:
 			system-ui,
 			-apple-system,
 			sans-serif;
+	}
+	:global(button), :global(input) { font: inherit; }
+	:global(::selection) { background: #f4ca28; color: #261b12; }
+	.app-surface {
+		background: radial-gradient(circle at 50% -20%, rgba(147, 80, 46, 0.17), transparent 42%);
 	}
 	.preset-error {
 		position: fixed;
@@ -193,6 +222,17 @@
 		border: none;
 		border-radius: 24px;
 		padding: 10px 20px;
+		z-index: 15;
+	}
+	.guide-fab {
+		position: fixed;
+		bottom: 16px;
+		left: 16px;
+		background: rgba(51, 35, 31, 0.94);
+		color: #f4ca28;
+		border: 1px solid rgba(244, 202, 40, 0.45);
+		border-radius: 24px;
+		padding: 10px 18px;
 		z-index: 15;
 	}
 </style>

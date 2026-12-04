@@ -19,6 +19,8 @@
 	}
 
 	function onPointerDown(e: PointerEvent) {
+		if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+		e.preventDefault();
 		dragging = true;
 		startY = e.clientY;
 		startValue = value;
@@ -26,7 +28,8 @@
 	}
 
 	function onPointerMove(e: PointerEvent) {
-		if (!dragging) return;
+		if (!dragging || (e.pointerType !== 'touch' && e.pointerType !== 'pen')) return;
+		e.preventDefault();
 		const delta = startY - e.clientY;
 		const next = Math.max(0, Math.min(127, Math.round(startValue + delta)));
 		onchange(next);
@@ -36,46 +39,17 @@
 		dragging = false;
 	}
 
-	function onKeyDown(e: KeyboardEvent) {
-		let next: number | null = null;
-		switch (e.key) {
-			case 'ArrowUp':
-			case 'ArrowRight':
-				next = Math.min(127, value + 1);
-				break;
-			case 'ArrowDown':
-			case 'ArrowLeft':
-				next = Math.max(0, value - 1);
-				break;
-			case 'Home':
-				next = 0;
-				break;
-			case 'End':
-				next = 127;
-				break;
-		}
-		if (next !== null) {
-			e.preventDefault();
-			onchange(next);
-		}
-	}
 </script>
 
 <div class="knob">
 	<div
 		class="knob-dial"
-		role="slider"
-		tabindex="0"
-		aria-valuemin={0}
-		aria-valuemax={127}
-		aria-valuenow={value}
+		role="group"
 		aria-label={label}
-		aria-orientation="vertical"
 		onpointerdown={onPointerDown}
 		onpointermove={onPointerMove}
 		onpointerup={onPointerUp}
 		onpointercancel={onPointerUp}
-		onkeydown={onKeyDown}
 	>
 		<div class="knob-pointer" style={`transform: rotate(${angleFor(value)}deg)`}></div>
 	</div>
@@ -99,7 +73,7 @@
 		border: 1px solid #444;
 		position: relative;
 		touch-action: none;
-		cursor: ns-resize;
+		cursor: none;
 	}
 	.knob-pointer {
 		position: absolute;

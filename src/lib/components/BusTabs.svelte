@@ -20,25 +20,30 @@
 </script>
 
 <header class="bus-tabs">
-	<nav>
+	<nav aria-label="Effect bus">
 		{#each CHANNELS as ch (ch.channel)}
 			<button
+				type="button"
 				class:active={ch.channel === activeChannel}
-				aria-current={ch.channel === activeChannel ? 'page' : undefined}
+				class:bus12={ch.group === 'bus12'}
+				class:bus34={ch.group === 'bus34'}
+				class:input={ch.group === 'input'}
+				aria-pressed={ch.channel === activeChannel}
 				onclick={() => onselectchannel(ch.channel)}
 			>
+				<span class="tab-led" aria-hidden="true"></span>
 				{ch.label}
 			</button>
 		{/each}
 	</nav>
 	<div class="actions">
 		{#if connectionStatus !== 'connected'}
-			<span class="midi-warning" role="status">MIDI: {connectionStatus}</span>
+			<span class="midi-warning" role="status"><span class="warning-dot"></span>MIDI: {connectionStatus}</span>
 		{/if}
-		<button class="mode-toggle" onclick={ontogglemode}>
+		<button class="mode-toggle" type="button" onclick={ontogglemode}>
 			{mode === 'jam' ? 'Effect Jam' : 'Mixer'}
 		</button>
-		<button class="settings" onclick={onopensettings} aria-label="Settings">⚙</button>
+		<button class="settings" type="button" onclick={onopensettings} aria-label="Settings">⚙</button>
 	</div>
 </header>
 
@@ -47,55 +52,104 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding: 8px 12px;
-		background: #111;
-		color: #eee;
+		gap: 16px;
+		padding: 18px 22px 14px;
+		background: rgba(25, 16, 15, 0.94);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 		position: sticky;
 		top: 0;
 		z-index: 10;
+		backdrop-filter: blur(18px);
 	}
 	nav {
 		display: flex;
-		gap: 8px;
+		gap: 6px;
 		overflow-x: auto;
+		min-width: 0;
+		flex: 1;
+		scrollbar-width: none;
 	}
+	nav::-webkit-scrollbar { display: none; }
 	nav button {
-		background: none;
-		border: none;
-		color: #aaa;
-		font-size: 1rem;
-		padding: 6px 10px;
-		border-radius: 8px;
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		background: transparent;
+		border: 1px solid transparent;
+		color: #9c8a83;
+		font: 700 0.78rem/1 'SFMono-Regular', Consolas, monospace;
+		letter-spacing: 0.06em;
+		padding: 10px 12px;
+		border-radius: 12px;
 		white-space: nowrap;
+		transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
 	}
+	nav button:hover { color: #f6e8df; }
 	nav button.active {
-		background: #333;
-		color: #fff;
+		color: #fdf7f0;
+		background: rgba(255, 255, 255, 0.08);
+		border-color: rgba(255, 255, 255, 0.18);
 	}
+	nav button.active.bus12 { box-shadow: inset 0 -2px #f4ca28; }
+	nav button.active.bus34 { box-shadow: inset 0 -2px #62d936; }
+	nav button.active.input { box-shadow: inset 0 -2px #68b7ff; }
+	.tab-led {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: #5e4d48;
+		box-shadow: 0 0 0 3px rgba(255,255,255,0.03);
+	}
+	.active.bus12 .tab-led { background: #f4ca28; box-shadow: 0 0 12px rgba(244, 202, 40, 0.7); }
+	.active.bus34 .tab-led { background: #62d936; box-shadow: 0 0 12px rgba(98, 217, 54, 0.7); }
+	.active.input .tab-led { background: #68b7ff; box-shadow: 0 0 12px rgba(104, 183, 255, 0.7); }
 	.actions {
 		display: flex;
-		gap: 8px;
+		gap: 10px;
 		align-items: center;
+		flex: 0 0 auto;
 	}
 	.midi-warning {
-		font-size: 0.75rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		font: 700 0.65rem/1 'SFMono-Regular', Consolas, monospace;
+		letter-spacing: 0.04em;
 		color: #ff8a80;
-		background: #3a1a1a;
-		padding: 4px 8px;
+		background: rgba(105, 28, 24, 0.55);
+		border: 1px solid rgba(255, 113, 100, 0.25);
+		padding: 8px 10px;
 		border-radius: 12px;
 		white-space: nowrap;
 	}
+	.warning-dot { width: 6px; height: 6px; border-radius: 50%; background: #ff7164; }
 	.mode-toggle {
-		background: #333;
-		color: #fff;
-		border: none;
-		border-radius: 16px;
-		padding: 6px 14px;
+		background: #806f75;
+		color: #fff8f4;
+		border: 1px solid rgba(255,255,255,0.15);
+		border-radius: 18px;
+		padding: 9px 14px;
+		font: 800 0.72rem/1 'SFMono-Regular', Consolas, monospace;
+		letter-spacing: 0.03em;
+		box-shadow: inset 0 1px rgba(255,255,255,0.2);
 	}
+	.mode-toggle:hover { background: #97838b; }
 	.settings {
 		background: none;
 		border: none;
-		color: #ccc;
-		font-size: 1.2rem;
+		color: #f1e4dc;
+		font-size: 1.35rem;
+		line-height: 1;
+		padding: 4px;
+	}
+	.actions button:focus-visible, nav button:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 3px;
+	}
+	@media (max-width: 680px) {
+		.bus-tabs { padding: 12px 12px 10px; align-items: flex-start; flex-wrap: wrap; }
+		.bus-tabs nav { order: 2; flex-basis: 100%; }
+		.actions { margin-left: auto; }
 	}
 </style>
