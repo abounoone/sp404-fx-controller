@@ -207,5 +207,15 @@
 	.visual-hud b { color: var(--accent); }
 	.visual-mode { position: absolute; z-index: 1; right: 14px; bottom: 12px; color: rgba(255,255,255,0.44); font: 700 0.54rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
 	.visual-error { margin: 8px 2px 0; color: #ff9a8f; font: 700 0.58rem/1.2 'SFMono-Regular', Consolas, monospace; }
-	@media (max-width: 700px) { .visual-header { align-items: flex-start; flex-direction: column; } .visual-actions { width: 100%; } .visual-actions button { flex: 1; } .visual-stage { min-height: 220px; } }
+	@media (max-width: 700px) {
+		.visual-panel { padding: 8px; border-radius: 13px; }
+		.visual-header { margin-bottom: 6px; }
+		.visual-kicker { margin-bottom: 3px; font-size: 0.5rem; }
+		.visual-header strong { font-size: 0.62rem; }
+		.visual-actions { gap: 4px; }
+		.visual-actions button { min-height: 28px; padding: 5px 7px; font-size: 0.48rem; }
+		.visual-stage { min-height: 142px; border-radius: 9px; }
+		.visual-hud { inset: 8px 9px auto; font-size: 0.46rem; }
+		.visual-mode { right: 9px; bottom: 8px; font-size: 0.44rem; }
+	}
 </style>

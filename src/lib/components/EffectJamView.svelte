@@ -243,9 +243,17 @@
 	}
 	.efx-switch { cursor: none; touch-action: none; user-select: none; }
 	@media (max-width: 700px) {
-		.jam-view { padding: 18px 12px 32px; }
-		.jam-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
-		.quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.effect-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.jam-view { gap: 8px; padding: 10px 8px 24px; }
+		.jam-heading { align-items: center; gap: 8px; padding-bottom: 2px; }
+		.kicker { margin-bottom: 4px; font-size: 0.52rem; }
+		h1 { font-size: clamp(1.35rem, 7vw, 1.75rem); }
+		.active-readout { gap: 5px; padding: 7px 8px; font-size: 0.52rem; }
+		.readout-dot { width: 6px; height: 6px; }
+		.performance-panel { display: flex; align-items: center; justify-content: flex-end; min-height: 36px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+		.performance-panel > .panel-label, .performance-panel > .quick-grid { display: none; }
+		.efx-switch { margin-top: 0; padding: 8px 10px; font-size: 0.58rem; }
+		.catalog-panel { padding: 8px; border-radius: 13px; }
+		.catalog-panel .panel-label { margin: 0 1px 7px; font-size: 0.52rem; }
+		.effect-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; max-height: none; overflow: visible; padding-right: 0; }
 	}
 </style>

@@ -217,5 +217,17 @@
 	.pad-values span { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow: hidden; font-size: 0.62rem; text-align: center; }
 	.pad-values small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #735f59; font-size: 0.42rem; }
 	.effect-pad.selected .pad-values { color: var(--accent); }
-	@media (max-width: 700px) { .pad-surface { min-height: 108px; padding: 10px; } .pad-surface strong { margin-top: 17px; font-size: 0.78rem; } .pad-axes { left: 10px; bottom: 10px; } }
+	@media (max-width: 700px) {
+		.effect-pad { gap: 2px; }
+		.pad-surface { min-height: 76px; height: 76px; padding: 7px; border-radius: 9px; }
+		.pad-surface strong { max-width: 100%; margin-top: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.62rem; }
+		.pad-number, .pad-axes, .pad-live { font-size: 0.42rem; }
+		.pad-axes { left: 7px; bottom: 7px; }
+		.pad-live { right: 7px; top: 7px; }
+		.pad-orb { width: 20px; }
+		.pad-orb span { inset: 6px; }
+		.pad-values { gap: 1px; padding-inline: 0; }
+		.pad-values span { gap: 1px; font-size: 0.48rem; }
+		.pad-values small { font-size: 0.32rem; }
+	}
 </style>
