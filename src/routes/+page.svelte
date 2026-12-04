@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import BusTabs from '#lib/components/BusTabs.svelte';
 	import EffectJamView from '#lib/components/EffectJamView.svelte';
+	import MobileControlWall from '#lib/components/MobileControlWall.svelte';
 	import MixerView from '#lib/components/MixerView.svelte';
 	import OnboardingPanel from '#lib/components/OnboardingPanel.svelte';
 	import PresetsPanel from '#lib/components/PresetsPanel.svelte';
@@ -66,14 +67,39 @@
 	}
 
 	function handleSelectEffect(index: number) {
-		busState.updateEffect(activeChannel, index);
-		midi.send(buildControlChangeMessage(activeChannel, MIDI_CC.EFX_NUMBER, index));
+		handleSelectEffectForChannel(activeChannel, index);
+	}
+
+	function handleSelectEffectForChannel(channel: number, index: number) {
+		busState.updateEffect(channel, index);
+		midi.send(buildControlChangeMessage(channel, MIDI_CC.EFX_NUMBER, index));
+	}
+
+	function handleWallSelectEffect(channel: number, index: number) {
+		activeChannel = channel;
+		handleSelectEffectForChannel(channel, index);
 	}
 
 	function handleToggleEfx() {
-		const next = !busState.get(activeChannel).efxOn;
-		busState.updateEfxOn(activeChannel, next);
-		midi.send(buildControlChangeMessage(activeChannel, MIDI_CC.EFX_SWITCH, efxSwitchValue(next)));
+		handleToggleEfxForChannel(activeChannel);
+	}
+
+	function handleToggleEfxForChannel(channel: number) {
+		const next = !busState.get(channel).efxOn;
+		busState.updateEfxOn(channel, next);
+		midi.send(buildControlChangeMessage(channel, MIDI_CC.EFX_SWITCH, efxSwitchValue(next)));
+	}
+
+	function handleWallToggleEfx(channel: number) {
+		activeChannel = channel;
+		handleToggleEfxForChannel(channel);
+	}
+
+	function handleWallPadCtrlChange(channel: number, effectIndex: number, ctrlIndex: number, value: number) {
+		busState.updateCtrl(channel, effectIndex, ctrlIndex, value);
+		if (busState.get(channel).effectIndex === effectIndex) {
+			midi.send(buildControlChangeMessage(channel, CTRL_CC_BY_INDEX[ctrlIndex], value));
+		}
 	}
 
 	function handleSaveLabels(labels: string[]) {
@@ -127,7 +153,7 @@
 	onopensettings={() => (showSettings = true)}
 />
 
-<main class="app-surface">
+<main class="app-surface" class:mobile-wall-active={mode === 'jam'}>
 	{#if mode === 'jam'}
 		<EffectJamView
 			channel={activeChannel}
@@ -147,6 +173,15 @@
 		/>
 	{/if}
 </main>
+
+<MobileControlWall
+	{activeChannel}
+	states={busState.getAll()}
+	labelOverrides={overrides}
+	onselecteffect={handleWallSelectEffect}
+	ontoggleefx={handleWallToggleEfx}
+	onpadctrlchange={handleWallPadCtrlChange}
+/>
 
 {#if presetError}
 	<p class="preset-error" role="alert">{presetError}</p>
@@ -199,6 +234,10 @@
 	:global(::selection) { background: #f4ca28; color: #261b12; }
 	.app-surface {
 		background: radial-gradient(circle at 50% -20%, rgba(147, 80, 46, 0.17), transparent 42%);
+	}
+	@media (max-width: 900px) and (orientation: landscape) {
+		:global(body) { overflow-x: hidden; }
+		.app-surface.mobile-wall-active { display: none; }
 	}
 	.preset-error {
 		position: fixed;

@@ -9,6 +9,7 @@
 		selected,
 		values,
 		labels,
+		density = 'normal',
 		onselect,
 		onchange
 	}: {
@@ -17,6 +18,7 @@
 		selected: boolean;
 		values: [number, number, number, number, number, number];
 		labels: string[];
+		density?: 'normal' | 'compact';
 		onselect: () => void;
 		onchange: (effectIndex: number, ctrlIndex: number, value: number) => void;
 	} = $props();
@@ -130,7 +132,7 @@
 	}
 </script>
 
-<article class="effect-pad" class:selected class:active aria-label={`${name} touch effect`}>
+<article class="effect-pad" class:selected class:active class:compact={density === 'compact'} aria-label={`${name} touch effect`}>
 	<div
 		class="pad-surface"
 		class:active
@@ -230,4 +232,15 @@
 		.pad-values span { gap: 1px; font-size: 0.48rem; }
 		.pad-values small { font-size: 0.32rem; }
 	}
+	.effect-pad.compact { gap: 2px; }
+	.effect-pad.compact .pad-surface { min-height: 64px; height: 64px; padding: 6px; border-radius: 7px; }
+	.effect-pad.compact .pad-surface strong { max-width: 100%; margin-top: 9px; font-size: 0.54rem; }
+	.effect-pad.compact .pad-number, .effect-pad.compact .pad-axes, .effect-pad.compact .pad-live { font-size: 0.36rem; }
+	.effect-pad.compact .pad-axes { left: 6px; bottom: 6px; }
+	.effect-pad.compact .pad-live { right: 6px; top: 6px; }
+	.effect-pad.compact .pad-orb { width: 16px; }
+	.effect-pad.compact .pad-orb span { inset: 5px; }
+	.effect-pad.compact .pad-values { gap: 0; padding-inline: 0; }
+	.effect-pad.compact .pad-values span { gap: 1px; font-size: 0.4rem; }
+	.effect-pad.compact .pad-values small { font-size: 0.25rem; }
 </style>

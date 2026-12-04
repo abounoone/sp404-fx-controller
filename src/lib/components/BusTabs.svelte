@@ -156,4 +156,13 @@
 		.mode-toggle { padding: 8px 9px; font-size: 0.58rem; }
 		.settings { padding: 3px; font-size: 1.15rem; }
 	}
+	@media (max-width: 900px) and (orientation: landscape) {
+		.bus-tabs { padding: 5px 7px 4px; gap: 6px; }
+		nav { gap: 2px; }
+		nav button { gap: 5px; padding: 6px 8px; font-size: 0.62rem; }
+		.midi-warning { display: none; }
+		.actions { gap: 4px; }
+		.mode-toggle { padding: 7px 9px; font-size: 0.58rem; }
+		.settings { padding: 3px; font-size: 1.15rem; }
+	}
 </style>

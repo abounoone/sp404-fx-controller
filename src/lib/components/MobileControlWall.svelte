@@ -1,0 +1,106 @@
+<script lang="ts">
+	import { CHANNELS, effectsForChannel, performanceEffectsForChannel } from '#lib/effects-data.ts';
+	import type { BusState } from '#lib/stores/busState.svelte.ts';
+	import { labelsFor, type LabelOverrides } from '#lib/param-labels.ts';
+	import EffectPad from './EffectPad.svelte';
+
+	let {
+		activeChannel,
+		states,
+		labelOverrides,
+		onselecteffect,
+		ontoggleefx,
+		onpadctrlchange
+	}: {
+		activeChannel: number;
+		states: Record<number, BusState>;
+		labelOverrides: LabelOverrides;
+		onselecteffect: (channel: number, effectIndex: number) => void;
+		ontoggleefx: (channel: number) => void;
+		onpadctrlchange: (channel: number, effectIndex: number, ctrlIndex: number, value: number) => void;
+	} = $props();
+
+	const zeroCtrl = [0, 0, 0, 0, 0, 0] as [number, number, number, number, number, number];
+
+	function valuesFor(channel: number, effectIndex: number) {
+		return states[channel]?.ctrlByEffect[effectIndex] ?? zeroCtrl;
+	}
+
+	function labelsForEffect(channel: number, effectName: string) {
+		return labelsFor(String(channel), effectName, labelOverrides);
+	}
+
+	function touchToggle(event: PointerEvent, channel: number) {
+		if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+		event.preventDefault();
+		ontoggleefx(channel);
+	}
+</script>
+
+<section class="control-wall" aria-label="All buses live effect wall">
+	<div class="wall-heading">
+		<div>
+			<p>LIVE EFFECT WALL</p>
+			<strong>DRAG INSIDE ANY PAD · EACH BUS IS INDEPENDENT</strong>
+		</div>
+		<span>30 TOUCH PADS</span>
+	</div>
+	<div class="wall-grid">
+		{#each CHANNELS as channel (channel.channel)}
+			{@const effects = effectsForChannel(channel.channel)}
+			{@const items = performanceEffectsForChannel(channel.channel)}
+			{@const state = states[channel.channel]}
+			<section class="bus-column {channel.group}" class:current={channel.channel === activeChannel} aria-label={`${channel.label} effect templates`}>
+				<button class="bus-heading" class:active={channel.channel === activeChannel} type="button" onclick={() => onselecteffect(channel.channel, state.effectIndex)}>
+					<span class="bus-led"></span>
+					<span>{channel.label}</span>
+					<small>{state.efxOn ? 'ON' : 'OFF'}</small>
+				</button>
+				<div class="bus-effects">
+					{#each items as item (item.lookup)}
+						{@const effectIndex = effects.indexOf(item.lookup)}
+						<EffectPad
+							name={item.label}
+							index={effectIndex}
+							selected={effectIndex === state.effectIndex}
+							density="compact"
+							labels={labelsForEffect(channel.channel, item.lookup)}
+							values={valuesFor(channel.channel, effectIndex)}
+							onselect={() => onselecteffect(channel.channel, effectIndex)}
+							onchange={(index, ctrlIndex, value) => onpadctrlchange(channel.channel, index, ctrlIndex, value)}
+						/>
+					{/each}
+				</div>
+				<button class="bus-switch" class:on={state.efxOn} type="button" aria-label={`Toggle EFX for ${channel.label}`} onpointerdown={(event) => touchToggle(event, channel.channel)}>
+					<span class="switch-led"></span> EFX {state.efxOn ? 'ON' : 'OFF'}
+				</button>
+			</section>
+		{/each}
+	</div>
+</section>
+
+<style>
+	.control-wall { display: none; }
+	@media (max-width: 900px) and (orientation: landscape) {
+		.control-wall { display: block; min-height: calc(100dvh - 48px); padding: 6px; box-sizing: border-box; background: #211513; }
+		.wall-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 5px; color: #947f78; font: 700 0.48rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.08em; }
+		.wall-heading p { margin: 0 0 3px; color: #f1dfd7; font-size: 0.56rem; }
+		.wall-heading strong { color: #806b64; font-size: 0.4rem; }
+		.wall-heading > span { color: #735f59; white-space: nowrap; }
+		.wall-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+		.bus-column { min-width: 0; padding: 4px; border: 1px solid rgba(255,255,255,0.1); border-radius: 9px; background: rgba(48, 28, 25, 0.78); }
+		.bus-column.bus12 { --accent: #f4ca28; --accent-soft: rgba(244, 202, 40, 0.18); }
+		.bus-column.bus34 { --accent: #62d936; --accent-soft: rgba(98, 217, 54, 0.17); background: rgba(27, 62, 28, 0.72); }
+		.bus-column.input { --accent: #68b7ff; --accent-soft: rgba(104, 183, 255, 0.17); background: rgba(26, 49, 69, 0.72); }
+		.bus-column.current { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-soft); }
+		.bus-heading { display: flex; align-items: center; gap: 4px; width: 100%; margin: 0 0 4px; padding: 4px 3px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.1); background: transparent; color: #e7d8d1; font: 800 0.56rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; }
+		.bus-heading small { margin-left: auto; color: #806b64; font-size: 0.4rem; }
+		.bus-heading.active { color: #fff7ef; }
+		.bus-led, .switch-led { width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%; background: #66534c; }
+		.bus-heading.active .bus-led, .bus-column.current .bus-led { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+		.bus-effects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+		.bus-switch { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 4px; padding: 5px 2px; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #806b64; font: 800 0.42rem/1 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.05em; touch-action: none; user-select: none; }
+		.bus-switch.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+		.bus-switch.on .switch-led { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+	}
+</style>

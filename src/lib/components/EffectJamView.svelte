@@ -1,7 +1,7 @@
 <!-- src/lib/components/EffectJamView.svelte -->
 <script lang="ts">
 	import type { BusState, CtrlValues } from '#lib/stores/busState.svelte.ts';
-	import { effectsForChannel, groupForChannel } from '#lib/effects-data.ts';
+	import { effectsForChannel, groupForChannel, performanceEffectsForChannel } from '#lib/effects-data.ts';
 	import { labelsFor, type LabelOverrides } from '#lib/param-labels.ts';
 	import EffectPad from './EffectPad.svelte';
 	import FrequencyVisualizer from './FrequencyVisualizer.svelte';
@@ -25,38 +25,9 @@
 	let effects = $derived(effectsForChannel(channel));
 	let group = $derived(groupForChannel(channel));
 	let effectName = $derived(effects[state.effectIndex] ?? 'Off');
-	let quickEffects = $derived.by(() => {
-		const preferred =
-			group === 'bus12'
-				? [
-						{ label: 'Phaser', lookup: 'Phaser' },
-						{ label: 'Delay', lookup: 'SX Delay' },
-						{ label: 'Reverb', lookup: 'Reverb' },
-						{ label: 'Stopper', lookup: 'Stopper' },
-						{ label: 'DJFX Delay', lookup: 'DJFX Delay' },
-						{ label: 'Super Filter', lookup: 'Super Filter' }
-					]
-				: group === 'bus34'
-					? [
-							{ label: 'Phaser', lookup: 'Phaser' },
-							{ label: 'Delay', lookup: 'SX Delay' },
-							{ label: 'Reverb', lookup: 'Reverb' },
-							{ label: 'DJFX Looper', lookup: 'DJFX Looper' },
-							{ label: 'DJFX Delay', lookup: 'DJFX Delay' },
-							{ label: 'Super Filter', lookup: 'Super Filter' }
-						]
-					: [
-							{ label: 'Auto Pitch', lookup: 'Auto Pitch' },
-							{ label: 'Vocoder', lookup: 'Vocoder' },
-							{ label: 'Chorus', lookup: 'Chorus' },
-							{ label: 'Reverb', lookup: 'Reverb' },
-							{ label: 'TimeCtrlDly', lookup: 'TimeCtrlDly' },
-							{ label: 'Compressor', lookup: 'Compressor' }
-						];
-		return preferred
-			.map((item) => ({ ...item, index: effects.indexOf(item.lookup) }))
-			.filter((item) => item.index >= 0);
-	});
+	let quickEffects = $derived(
+		performanceEffectsForChannel(channel).map((item) => ({ ...item, index: effects.indexOf(item.lookup) }))
+	);
 
 	const groupLabel = $derived(
 		group === 'bus12' ? 'BUS 1 / 2' : group === 'bus34' ? 'BUS 3 / 4' : 'INPUT FX'
@@ -254,6 +225,6 @@
 		.efx-switch { margin-top: 0; padding: 8px 10px; font-size: 0.58rem; }
 		.catalog-panel { padding: 8px; border-radius: 13px; }
 		.catalog-panel .panel-label { margin: 0 1px 7px; font-size: 0.5rem; }
-		.effect-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; max-height: none; overflow: visible; padding-right: 0; }
+		.effect-grid { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 5px; max-height: none; overflow: visible; padding-right: 0; }
 	}
 </style>

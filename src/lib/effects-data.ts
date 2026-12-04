@@ -150,3 +150,35 @@ export function effectsForGroup(group: ChannelGroup): string[] {
 export function effectsForChannel(channel: number): string[] {
 	return effectsForGroup(groupForChannel(channel));
 }
+
+export function performanceEffectsForChannel(channel: number): { label: string; lookup: string }[] {
+	const group = groupForChannel(channel);
+	const preferred =
+		group === 'bus12'
+			? [
+					{ label: 'Phaser', lookup: 'Phaser' },
+					{ label: 'Delay', lookup: 'SX Delay' },
+					{ label: 'Reverb', lookup: 'Reverb' },
+					{ label: 'Stopper', lookup: 'Stopper' },
+					{ label: 'DJFX Delay', lookup: 'DJFX Delay' },
+					{ label: 'Super Filter', lookup: 'Super Filter' }
+				]
+			: group === 'bus34'
+				? [
+						{ label: 'Phaser', lookup: 'Phaser' },
+						{ label: 'Delay', lookup: 'SX Delay' },
+						{ label: 'Reverb', lookup: 'Reverb' },
+						{ label: 'DJFX Looper', lookup: 'DJFX Looper' },
+						{ label: 'DJFX Delay', lookup: 'DJFX Delay' },
+						{ label: 'Super Filter', lookup: 'Super Filter' }
+					]
+				: [
+						{ label: 'Auto Pitch', lookup: 'Auto Pitch' },
+						{ label: 'Vocoder', lookup: 'Vocoder' },
+						{ label: 'Chorus', lookup: 'Chorus' },
+						{ label: 'Reverb', lookup: 'Reverb' },
+						{ label: 'TimeCtrlDly', lookup: 'TimeCtrlDly' },
+						{ label: 'Compressor', lookup: 'Compressor' }
+					];
+	return preferred.filter((item) => effectsForChannel(channel).includes(item.lookup));
+}

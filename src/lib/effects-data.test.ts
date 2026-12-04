@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHANNELS, effectsForChannel, groupForChannel } from './effects-data';
+import { CHANNELS, effectsForChannel, groupForChannel, performanceEffectsForChannel } from './effects-data';
 
 describe('effects-data', () => {
 	it('has exactly 5 channels, 1 through 5', () => {
@@ -44,5 +44,18 @@ describe('effects-data', () => {
 		expect(effects).toHaveLength(18);
 		expect(effects[1]).toBe('Auto Pitch');
 		expect(effects[17]).toBe('Compressor');
+	});
+
+	it('provides six labeled live templates for every bus group', () => {
+		expect(performanceEffectsForChannel(1).map((item) => item.label)).toEqual([
+			'Phaser',
+			'Delay',
+			'Reverb',
+			'Stopper',
+			'DJFX Delay',
+			'Super Filter'
+		]);
+		expect(performanceEffectsForChannel(3)).toHaveLength(6);
+		expect(performanceEffectsForChannel(5)).toHaveLength(6);
 	});
 });
