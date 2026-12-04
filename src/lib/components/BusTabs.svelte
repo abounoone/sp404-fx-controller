@@ -54,12 +54,12 @@
 		align-items: center;
 		gap: 16px;
 		padding: 18px 22px 14px;
-		background: rgba(5, 25, 20, 0.91);
-		border-bottom: 1px solid rgba(167, 243, 193, 0.12);
+		background: linear-gradient(180deg, rgba(4, 25, 19, 0.96), rgba(4, 25, 19, 0.72));
+		border-bottom: 1px solid rgba(167, 243, 193, 0.1);
 		position: sticky;
 		top: 0;
 		z-index: 10;
-		backdrop-filter: blur(18px);
+		backdrop-filter: blur(20px) saturate(1.25);
 	}
 	nav {
 		display: flex;
@@ -80,16 +80,17 @@
 		color: #9c8a83;
 		font: 700 0.78rem/1 'SFMono-Regular', Consolas, monospace;
 		letter-spacing: 0.06em;
-		padding: 10px 12px;
-		border-radius: 12px;
+		padding: 9px 12px;
+		border-radius: 999px 999px 12px 12px;
 		white-space: nowrap;
 		transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
 	}
 	nav button:hover { color: #f6e8df; }
 	nav button.active {
-		color: #fdf7f0;
-		background: rgba(255, 255, 255, 0.08);
-		border-color: rgba(255, 255, 255, 0.18);
+		color: #ecfff0;
+		background: rgba(137, 230, 168, 0.1);
+		border-color: rgba(167, 243, 193, 0.2);
+		transform: translateY(-1px);
 	}
 	nav button.active.bus12 { box-shadow: inset 0 -2px #e8c66a; }
 	nav button.active.bus34 { box-shadow: inset 0 -2px #8de6a8; }

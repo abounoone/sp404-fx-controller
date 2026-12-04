@@ -113,7 +113,7 @@
 		min-height: calc(100dvh - 82px);
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 18px;
 		padding: 28px 24px 44px;
 		box-sizing: border-box;
 	}
@@ -124,7 +124,7 @@
 		align-items: flex-end;
 		justify-content: space-between;
 		gap: 20px;
-		padding: 0 2px 6px;
+		padding: 8px 2px 4px;
 	}
 	.kicker, .panel-label, .active-readout, .catalog-index, .pad-index {
 		font-family: 'SFMono-Regular', Consolas, monospace;
@@ -140,7 +140,8 @@
 	h1 {
 		margin: 0;
 		font-size: clamp(1.7rem, 5vw, 2.8rem);
-		font-weight: 800;
+		font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+		font-weight: 600;
 		letter-spacing: -0.05em;
 		color: #f9eee8;
 	}
@@ -165,11 +166,11 @@
 	}
 	.readout-dot.on, .switch-led { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 	.performance-panel, .control-panel, .catalog-panel {
-		background: linear-gradient(145deg, rgba(20, 58, 46, 0.72), rgba(7, 28, 23, 0.82));
-		border: 1px solid rgba(167, 243, 193, 0.13);
-		border-radius: 18px;
-		padding: 14px;
-		box-shadow: 0 18px 50px rgba(0,0,0,0.13);
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+		padding: 4px 0;
+		box-shadow: none;
 	}
 	.panel-label {
 		display: flex;
@@ -202,8 +203,8 @@
 	}
 	.efx-switch .switch-led { box-shadow: none; }
 	.efx-switch.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-	.control-panel { background: rgba(34, 24, 22, 0.92); }
-	.catalog-panel { background: linear-gradient(145deg, rgba(12, 49, 39, 0.66), rgba(6, 25, 21, 0.72)); }
+	.control-panel { background: transparent; }
+	.catalog-panel { background: transparent; }
 	.effect-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -214,7 +215,7 @@
 	}
 	.efx-switch { cursor: none; touch-action: none; user-select: none; }
 	@media (max-width: 700px) {
-		.jam-view { gap: 8px; padding: 10px 8px 24px; }
+		.jam-view { gap: 10px; padding: 10px 8px 24px; }
 		.jam-heading { align-items: center; gap: 8px; padding-bottom: 2px; }
 		.kicker { margin-bottom: 4px; font-size: 0.52rem; }
 		h1 { font-size: clamp(1.35rem, 7vw, 1.75rem); }

@@ -174,29 +174,32 @@
 		overflow: hidden;
 		padding: 12px;
 		box-sizing: border-box;
-		border: 1px solid rgba(255,255,255,0.11);
-		border-radius: 15px 11px 16px 10px;
+		border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+		border-radius: 38% 62% 48% 52% / 56% 42% 58% 44%;
 		background:
-			radial-gradient(circle at var(--touch-x) var(--touch-y), rgba(214, 255, 222, 0.16), transparent 22%),
+			radial-gradient(circle at var(--touch-x) var(--touch-y), rgba(235, 255, 224, 0.23), transparent 19%),
 			radial-gradient(ellipse at 18% 120%, var(--accent-soft), transparent 58%),
-			var(--pad-fill, rgba(115, 77, 29, 0.46));
+			linear-gradient(145deg, rgba(255,255,255,0.08), transparent 38%),
+			var(--pad-fill, rgba(25, 82, 57, 0.46));
 		color: #e7d29a;
 		touch-action: none;
 		user-select: none;
 		-webkit-user-select: none;
 		cursor: none;
-		transition: transform 120ms ease, border-color 150ms ease, box-shadow 150ms ease;
+		animation: pad-breathe 5.5s ease-in-out infinite alternate;
+		transition: transform 120ms ease, border-color 150ms ease, box-shadow 150ms ease, border-radius 320ms ease;
 	}
-	.pad-surface:hover, .pad-surface.active { border-color: var(--accent); box-shadow: 0 0 22px var(--accent-soft); }
+	.pad-surface:hover, .pad-surface.active { border-color: var(--accent); box-shadow: 0 0 22px var(--accent-soft), 0 0 58px color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 54% 46% 58% 42% / 42% 57% 43% 58%; }
 	.pad-surface:active { transform: scale(0.98); }
 	.effect-pad.selected .pad-surface { border-color: var(--accent); color: var(--accent); }
 	.effect-pad.selected .pad-surface:not(.active) { box-shadow: inset 0 0 0 1px var(--accent-soft); }
 	.pad-grid {
 		position: absolute;
 		inset: 0;
-		background-image: radial-gradient(circle, rgba(214,255,222,0.11) 1px, transparent 1px);
+		background-image: radial-gradient(circle, rgba(214,255,222,0.16) 1px, transparent 1px);
 		background-size: 17px 17px;
 		mask-image: radial-gradient(ellipse at center, black 12%, transparent 78%);
+		transform: rotate(-4deg) scale(1.05);
 	}
 	.pad-number, .pad-axes, .pad-live, .pad-values {
 		font: 700 0.55rem/1 'SFMono-Regular', Consolas, monospace;
@@ -250,4 +253,6 @@
 	.effect-pad.compact .pad-values { gap: 0; padding-inline: 0; }
 	.effect-pad.compact .pad-values span { gap: 1px; font-size: 0.4rem; }
 	.effect-pad.compact .pad-values small { font-size: 0.25rem; }
+	@keyframes pad-breathe { from { transform: translateY(0) scale(0.995); } to { transform: translateY(-1px) scale(1.008); } }
+	@media (prefers-reduced-motion: reduce) { .pad-surface { animation: none; } }
 </style>
